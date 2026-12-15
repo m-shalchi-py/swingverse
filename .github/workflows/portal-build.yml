@@ -42,10 +42,16 @@ jobs:
           tar -xf blender.tar.xz
       - name: Build character and game
         run: |
-          /tmp/blender-5.2.5-linux-x64/blender -b -noaudio -t 4 --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/rig.py -- out/archives out/scans
-          npm run pack
-          npm run sound
-          npm run build:portal
+          run_checked() {
+            if ! "$@" > /tmp/portal-step.log 2>&1; then
+              tail -15 /tmp/portal-step.log | while IFS= read -r line; do echo "::error::$line"; done
+              return 1
+            fi
+          }
+          run_checked /tmp/blender-5.2.5-linux-x64/blender -b -noaudio -t 4 --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/rig.py -- out/archives out/scans
+          run_checked npm run pack
+          run_checked npm run sound
+          run_checked npm run build:portal
       - name: Assemble portal
         run: |
           mkdir -p portal/public/games/swingverse

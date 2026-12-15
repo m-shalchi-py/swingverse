@@ -17,7 +17,7 @@ for prefix, suffix in targets:
             if 'nathan' in name.lower() and name.lower().endswith(('.fbx', '.jpg', '.zip')): seen_names.append(name)
             if name.lower().startswith(prefix) and name.lower().endswith('.zip'):
                 with ZipFile(io.BytesIO(z.read(item))) as inner: inspect(inner)
-            elif name.lower().startswith(prefix) and name.lower().endswith((suffix, '_dif.jpg', '_norm.jpg')):
+            elif name.lower().startswith(prefix.removesuffix('_walking')) and name.lower().endswith((suffix, '_dif.jpg', '_norm.jpg')):
                 candidates.append((name, z.read(item)))
     for file in source.glob('*.zip'):
         with ZipFile(file) as z: inspect(z)
