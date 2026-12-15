@@ -73,7 +73,6 @@ jobs:
           node --check portal/server.js
           node --check portal/swingverse-scene.cjs
       - name: Browser smoke test
-        continue-on-error: true
         run: |
           if ! node scripts/portal-smoke.mjs > /tmp/smoke.log 2>&1; then
             tail -15 /tmp/smoke.log | while IFS= read -r line; do echo "::error::$line"; done

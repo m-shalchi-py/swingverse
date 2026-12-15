@@ -56,7 +56,8 @@ export function graphics(params,proof,{capPhoneHigh=false}={}){
   const step=proof?0:stepAfter(stored(local,loadKey),now)
   const coarse=matchMedia('(pointer:coarse)').matches
   // ?quality=auto|high|low overrides the saved pause-menu choice for one visit.
-  let mode=[params.get('quality'),proof?null:stored(local,modeKey)].find(m=>modes.includes(m))??'auto'
+  const profile=!proof&&['lite','ultra'].includes(params.get('quality'))?params.get('quality'):null
+  let mode=profile?'low':[params.get('quality'),proof?null:stored(local,modeKey)].find(m=>modes.includes(m))??'auto'
   if(step>=1&&mode==='high'){
     mode='auto'
     if(stored(local,modeKey)==='high')stored(local,modeKey,null)
@@ -73,11 +74,14 @@ export function graphics(params,proof,{capPhoneHigh=false}={}){
   // In the capture build ?level=0..3 pins one quality level and ?effort=0..2
   // one main-thread effort, for measurements.
   const pin=proof&&params.has('level')?Number(params.get('level')):undefined
-  const hold=proof&&params.has('effort')?Number(params.get('effort')):undefined
+  const hold=proof&&params.has('effort')?Number(params.get('effort')):profile==='ultra'?2:profile==='lite'?1:undefined
   const light=createQuality({tier:'low'})
-  const limit=proof?undefined:
-    step>=2?{most:light.budget.most*guard.shrink,samples:light.samples}:
-    capPhoneHigh&&coarse?{most:light.budget.most,samples:light.samples}:undefined
+  const recoveryLimit=step>=2?light.budget.most*guard.shrink:
+    capPhoneHigh&&coarse?light.budget.most:Infinity
+  const profileLimit=profile==='ultra'?260000:profile==='lite'?650000:Infinity
+  const maximum=Math.min(recoveryLimit,profileLimit)
+  const limit=proof||!Number.isFinite(maximum)?undefined:
+    {most:maximum,samples:profile?0:light.samples}
   const quality=createQuality({tier:low?'low':'high',mode,pin,hold,limit})
 
   // The mark for this load. A load already as light as step 1 counts as one,

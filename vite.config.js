@@ -262,7 +262,15 @@ export default defineConfig(({command,mode})=>{
         `<title>${escape(site.title)}</title>\n${head(version)}`),
       async writeBundle({dir:out}){
         writeFileSync(out+'/share.jpg',card)
-        if(!portal){
+        if(portal){
+          const html=readFileSync(out+'/index.html','utf8')
+          const entry=/<script type="module" crossorigin src="([^"]+)"><\/script>\s*/
+          const src=html.match(entry)?.[1]
+          if(!src)throw Error('No portal game module')
+          const chooser=readFileSync('src/portal-quality.js','utf8')
+          writeFileSync(out+'/index.html',html.replace(entry,'').replace('</body>',
+            `<script>window.__PORTAL_GAME_ENTRY__=${JSON.stringify(src)};\n${chooser}</script>\n</body>`))
+        }else{
           writeFileSync(out+'/index.html',bootstrap(readFileSync(out+'/index.html','utf8'),version))
           await icons(out)
         }

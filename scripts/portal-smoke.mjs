@@ -17,10 +17,17 @@ try {
   assert(executablePath,'No Chromium executable found')
   browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--enable-webgl','--disable-dev-shm-usage']})
   const page=await browser.newPage({viewport:{width:1000,height:700}})
-  const errors=[]
+  const errors=[], requests=[]
   page.on('pageerror',e=>errors.push(e.message))
+  page.on('request',req=>requests.push(new URL(req.url()).pathname))
   await page.goto(base+'/#/play/swingverse',{waitUntil:'domcontentloaded'})
   const frame=page.frameLocator('#gframe')
+  await frame.locator('#portal-quality').waitFor({timeout:30000})
+  assert.equal(await frame.locator('input[name="profile"]').count(),5)
+  assert.equal(requests.filter(p=>p.includes('/games/swingverse/scene/') || /\/games\/swingverse\/assets\/.*\.js$/.test(p)).length,0,'Game loaded before the selection')
+  await frame.locator('input[value="ultra"]').check()
+  await frame.locator('#pq-form button').click()
+  await frame.locator('#portal-quality').waitFor({state:'detached'})
   await frame.locator('#dawn').waitFor({timeout:30000})
   await frame.locator('#dawn.ready, #dawn.error').waitFor({state:'attached',timeout:180000})
   const failed=await frame.locator('#dawn.error').count()
