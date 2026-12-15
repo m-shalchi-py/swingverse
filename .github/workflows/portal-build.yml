@@ -35,10 +35,10 @@ jobs:
           fi
       - name: Install Blender
         run: |
-          curl -fsSL -o /tmp/blender.tar.xz https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz
-          curl -fsSL -o /tmp/blender.sha256 https://download.blender.org/release/Blender5.2/blender-5.2.5.sha256
+          curl -fsSL -o /tmp/blender.tar.xz https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz
+          curl -fsSL -o /tmp/blender.sha256 https://download.blender.org/release/Blender5.0/blender-5.0.1.sha256
           cd /tmp
-          grep 'blender-5.2.5-linux-x64.tar.xz' blender.sha256 | sed 's/blender-5.2.5-linux-x64.tar.xz/blender.tar.xz/' | sha256sum -c -
+          grep 'blender-5.0.1-linux-x64.tar.xz' blender.sha256 | sed 's/blender-5.0.1-linux-x64.tar.xz/blender.tar.xz/' | sha256sum -c -
           tar -xf blender.tar.xz
       - name: Build character and game
         run: |
@@ -48,7 +48,7 @@ jobs:
               return 1
             fi
           }
-          run_checked /tmp/blender-5.2.5-linux-x64/blender -b -noaudio -t 4 --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/rig.py -- out/archives out/scans
+          run_checked /tmp/blender-5.0.1-linux-x64/blender -b -noaudio -t 4 --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/rig.py -- out/archives out/scans
           run_checked npm run pack
           run_checked npm run sound
           run_checked npm run build:portal
