@@ -1,5 +1,7 @@
 name: Build the game portal
 on:
+  push:
+    branches: ["arena/fa2a5cd2-swingverse"]
   workflow_dispatch:
 permissions:
   contents: read
