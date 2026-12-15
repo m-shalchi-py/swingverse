@@ -68,9 +68,17 @@ jobs:
           text = text.slice(0, start) + entry.replace('"status": "soon"', '"status": "live"') + text.slice(end);
           fs.writeFileSync(file, text);
           JS
-          du -sh out/portal out/portal/scene out/portal/assets portal
+          echo "::notice::Game build: $(du -sh out/portal | cut -f1); scene: $(du -sh out/portal/scene | cut -f1); portal: $(du -sh portal | cut -f1)"
           node --check portal/server.js
           node --check portal/swingverse-scene.cjs
+      - name: Browser smoke test
+        continue-on-error: true
+        run: |
+          if ! node scripts/portal-smoke.mjs > /tmp/smoke.log 2>&1; then
+            tail -15 /tmp/smoke.log | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          fi
+          echo "::notice::Browser smoke test passed"
       - name: Upload ready-to-deploy portal
         uses: actions/upload-artifact@v4
         with:
