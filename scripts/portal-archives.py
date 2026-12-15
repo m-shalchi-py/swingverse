@@ -10,9 +10,11 @@ targets = [('rp_carla_rigged_001', 'zup_a.fbx'), ('rp_nathan_animated_003_walkin
 
 for prefix, suffix in targets:
     candidates = []
+    seen_names = []
     def inspect(z):
         for item in z.infolist():
             name = item.filename.replace('\\', '/').split('/')[-1]
+            if 'nathan' in name.lower() and name.lower().endswith(('.fbx', '.jpg', '.zip')): seen_names.append(name)
             if name.lower().startswith(prefix) and name.lower().endswith('.zip'):
                 with ZipFile(io.BytesIO(z.read(item))) as inner: inspect(inner)
             elif name.lower().startswith(prefix) and name.lower().endswith((suffix, '_dif.jpg', '_norm.jpg')):
@@ -21,6 +23,7 @@ for prefix, suffix in targets:
         with ZipFile(file) as z: inspect(z)
     for ending in (suffix, '_dif.jpg', '_norm.jpg'):
         if not any(name.lower().endswith(ending) for name, _ in candidates):
+            print('Possible files:', ', '.join(seen_names[:35]), flush=True)
             raise SystemExit(f'Missing {prefix} {ending}; inspect the downloaded bundle.')
     dest = output / (prefix + '_FBX.zip')
     with ZipFile(dest, 'w', ZIP_DEFLATED) as z:
