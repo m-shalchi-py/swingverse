@@ -67,6 +67,7 @@ jobs:
           if (!entry.includes('"status": "soon"')) throw Error('Unexpected Swingverse status');
           text = text.slice(0, start) + entry.replace('"status": "soon"', '"status": "live"') + text.slice(end);
           fs.writeFileSync(file, text);
+          fs.writeFileSync('portal/SWINGVERSE-STATUS-fa.md', '# وضعیت Swingverse\n\nاین بسته خروجی ساخته‌شده است و بازی در فهرست فعال است. راهنمای نصب را در فایل راهنمای-نصب-Swingverse.txt ببینید. جدول رتبه‌بندی آنلاین متصل نیست.\n');
           JS
           echo "::notice::Game build: $(du -sh out/portal | cut -f1); scene: $(du -sh out/portal/scene | cut -f1); portal: $(du -sh portal | cut -f1)"
           node --check portal/server.js
