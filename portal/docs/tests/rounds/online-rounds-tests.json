@@ -1,0 +1,24 @@
+{
+  "before": {
+    "round": "P_aciacurd:mxn2hpvt",
+    "room": "P-9B7649599B",
+    "time": 300
+  },
+  "after": {
+    "round": "P_aciacurd:mxn2hrb6",
+    "room": "P-9B7649599B",
+    "time": 300
+  },
+  "music": {
+    "url": "http://127.0.0.1:3000/games/origami-ops/victory.mp3?v=uploaded-20261123",
+    "paused": false,
+    "time": 0.841028,
+    "volume": 0.18374999999999997
+  },
+  "settings": {
+    "role": "host",
+    "room": "P-9B7649599B",
+    "durationDisabled": false
+  },
+  "errors": []
+}

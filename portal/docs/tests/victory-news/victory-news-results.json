@@ -1,0 +1,1004 @@
+{
+  "timeline": [
+    {
+      "at": 14920.600000000093,
+      "playing": null,
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15023.5,
+      "playing": null,
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15132.100000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15171.100000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15228.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15295.100000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15346.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15375.40000000014,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15432.199999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15478.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15519.199999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15570.199999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15613.800000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15663.800000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15727.199999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15777.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15823.300000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15863.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15952.199999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 15967.40000000014,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16013.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16081,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16113.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16171.800000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16213.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16263.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16313.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16363.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16413.90000000014,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16463.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16513.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16563.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16613.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16663.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16713.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16763.800000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16813.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16865.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16913.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 16965.199999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17013.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17063.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17113.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17163.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17213.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17263.5,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17313.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17363.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17435.199999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17463.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17513.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17563.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17613.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17670.300000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17719.800000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17771.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17813.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17867,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17913.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 17971.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18015,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18067.5,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18136.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18167,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18213.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18266.90000000014,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18318.199999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18363.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18415,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18463.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18520.5,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18566.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18629.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18693.800000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18713.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18764.100000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18813.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18867.90000000014,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18923.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 18966.100000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19014.100000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19063.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19128.5,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19172.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19225.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19263.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19319.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19373.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19427.800000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19468.800000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19513.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19564.300000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19627.40000000014,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19697,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19790.5,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19832.100000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19863.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19913.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 19964.5,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20013.5,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20077,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20351.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20364,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20433.300000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20463.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20527.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20564.100000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20613.5,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20664.800000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20715.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20763.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20815,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20866.90000000014,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20915,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 20963.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21013.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21065.90000000014,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21113.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21163.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21213.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21265.800000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21313.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21363.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21413.800000000047,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21463.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21513.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21564.100000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21613.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21663.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21713.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21763.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21813.5,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21863.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21913.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 21963.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22013.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22063.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22113.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22163.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22215.100000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22263.699999999953,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22313.600000000093,
+      "playing": "result-win",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22363.600000000093,
+      "playing": null,
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22413.600000000093,
+      "playing": null,
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22463.600000000093,
+      "playing": null,
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22514.199999999953,
+      "playing": null,
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22563.699999999953,
+      "playing": null,
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22613.600000000093,
+      "playing": null,
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22667,
+      "playing": null,
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22713.600000000093,
+      "playing": null,
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22764,
+      "playing": null,
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22813.600000000093,
+      "playing": null,
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22864.40000000014,
+      "playing": null,
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22913.600000000093,
+      "playing": null,
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 22964,
+      "playing": "result-news",
+      "outcome": "ally",
+      "march": false
+    },
+    {
+      "at": 23014.199999999953,
+      "playing": "result-news",
+      "outcome": "ally",
+      "march": false
+    }
+  ],
+  "errors": [],
+  "playing": {
+    "director": {
+      "requested": 0,
+      "played": 0,
+      "dropped": 0,
+      "interrupted": 0,
+      "guidance": 0,
+      "queue": [],
+      "secondsSinceSpeech": 23,
+      "spokenSecondsLastMinute": 0,
+      "trace": []
+    },
+    "health": {
+      "peakGunVoices": 0,
+      "culledShots": 0,
+      "rayChecks": 0,
+      "decodeActive": 0,
+      "decodePeak": 2,
+      "retiredShots": 0,
+      "longTasks": 10,
+      "longestTaskMs": 4202,
+      "contextInterruptions": 0,
+      "combatAudio": {
+        "voices": 0,
+        "peak": 0,
+        "dropped": 0,
+        "counts": {},
+        "cues": []
+      },
+      "activeGunVoices": 0,
+      "decodeQueued": 0,
+      "baseLatency": 0.08126984126984127,
+      "outputLatency": 0.24
+    },
+    "state": "running",
+    "decoded": 64,
+    "playing": "result-news",
+    "speaker": "فرمانده",
+    "clip": null,
+    "intro": false,
+    "queue": 0,
+    "musicStep": 0,
+    "voiceError": "",
+    "voicePreview": false,
+    "outcomePlaying": false,
+    "outcomeResult": "ally",
+    "commandMusicActive": false,
+    "recordedDecoded": 17,
+    "recordedFailures": [],
+    "recordedMusic": false,
+    "recordedRotor": false,
+    "gunVoices": 0,
+    "settings": {
+      "master": 0.75,
+      "sfx": 0.8,
+      "voice": 1,
+      "music": 0.18,
+      "radioEnabled": true,
+      "musicEnabled": true,
+      "subtitles": false,
+      "narrator": "squad5"
+    }
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "support": [
+    {
+      "key": "agm-launch",
+      "id": "support6:agm-launch"
+    },
+    {
+      "key": "agm-ready",
+      "id": "support6:agm-ready"
+    },
+    {
+      "key": "bomber",
+      "id": "support6:bomber"
+    },
+    {
+      "key": "fpv-launch",
+      "id": "support6:fpv-launch"
+    },
+    {
+      "key": "fpv-ready",
+      "id": "support6:fpv-ready"
+    },
+    {
+      "key": "jammer",
+      "id": "support6:jammer"
+    },
+    {
+      "key": "streak-earned",
+      "id": "support6:streak-earned"
+    },
+    {
+      "key": "swarm",
+      "id": "support6:swarm"
+    },
+    {
+      "key": "uav",
+      "id": "support6:uav"
+    },
+    {
+      "key": "swarm-ready",
+      "id": "support6:swarm-ready"
+    },
+    {
+      "key": "bomber-ready",
+      "id": "support6:bomber-ready"
+    },
+    {
+      "key": "uav-ready",
+      "id": "support6:uav-ready"
+    }
+  ],
+  "timing1": {
+    "director": {
+      "requested": 2,
+      "played": 2,
+      "dropped": 0,
+      "interrupted": 1,
+      "guidance": 0,
+      "queue": [],
+      "secondsSinceSpeech": 0,
+      "spokenSecondsLastMinute": 9.199954648526077,
+      "trace": [
+        {
+          "key": "fpv-ready",
+          "state": "played",
+          "at": 13882
+        },
+        {
+          "key": "fpv-ready",
+          "state": "ready-consumed",
+          "at": 13940
+        },
+        {
+          "key": "fpv-launch",
+          "state": "played",
+          "at": 13949
+        }
+      ]
+    },
+    "health": {
+      "peakGunVoices": 0,
+      "culledShots": 0,
+      "rayChecks": 0,
+      "decodeActive": 2,
+      "decodePeak": 2,
+      "retiredShots": 0,
+      "longTasks": 6,
+      "longestTaskMs": 1329,
+      "contextInterruptions": 0,
+      "combatAudio": {
+        "voices": 0,
+        "peak": 0,
+        "dropped": 0,
+        "counts": {},
+        "cues": []
+      },
+      "activeGunVoices": 0,
+      "decodeQueued": 18,
+      "baseLatency": 0.08126984126984127,
+      "outputLatency": 0.24
+    },
+    "state": "running",
+    "decoded": 61,
+    "playing": "fpv-launch",
+    "speaker": "پشتیبانی",
+    "clip": "support6:fpv-launch",
+    "intro": false,
+    "queue": 0,
+    "musicStep": 0,
+    "voiceError": "",
+    "voicePreview": false,
+    "outcomePlaying": false,
+    "outcomeResult": null,
+    "commandMusicActive": false,
+    "recordedDecoded": 0,
+    "recordedFailures": [],
+    "recordedMusic": false,
+    "recordedRotor": false,
+    "gunVoices": 0,
+    "settings": {
+      "master": 0.75,
+      "sfx": 0.8,
+      "voice": 1,
+      "music": 0.18,
+      "radioEnabled": true,
+      "musicEnabled": true,
+      "subtitles": false,
+      "narrator": "squad5"
+    }
+  },
+  "busy": {
+    "director": {
+      "requested": 2,
+      "played": 1,
+      "dropped": 1,
+      "interrupted": 0,
+      "guidance": 0,
+      "queue": [
+        {
+          "key": "agm-launch",
+          "priority": 7
+        }
+      ],
+      "secondsSinceSpeech": 0,
+      "spokenSecondsLastMinute": 7.929614512471655,
+      "trace": [
+        {
+          "key": "match-start",
+          "state": "played",
+          "at": 15557
+        },
+        {
+          "key": "agm-ready",
+          "state": "ready-too-busy",
+          "at": 15577
+        }
+      ]
+    },
+    "health": {
+      "peakGunVoices": 0,
+      "culledShots": 0,
+      "rayChecks": 0,
+      "decodeActive": 0,
+      "decodePeak": 2,
+      "retiredShots": 0,
+      "longTasks": 8,
+      "longestTaskMs": 1329,
+      "contextInterruptions": 0,
+      "combatAudio": {
+        "voices": 0,
+        "peak": 0,
+        "dropped": 0,
+        "counts": {},
+        "cues": []
+      },
+      "activeGunVoices": 0,
+      "decodeQueued": 0,
+      "baseLatency": 0.08126984126984127,
+      "outputLatency": 0.24
+    },
+    "state": "running",
+    "decoded": 64,
+    "playing": "match-start",
+    "speaker": "فرمانده",
+    "clip": "cast4:commander-start",
+    "intro": false,
+    "queue": 1,
+    "musicStep": 0,
+    "voiceError": "",
+    "voicePreview": false,
+    "outcomePlaying": false,
+    "outcomeResult": null,
+    "commandMusicActive": false,
+    "recordedDecoded": 17,
+    "recordedFailures": [],
+    "recordedMusic": false,
+    "recordedRotor": false,
+    "gunVoices": 0,
+    "settings": {
+      "master": 0.75,
+      "sfx": 0.8,
+      "voice": 1,
+      "music": 0.18,
+      "radioEnabled": true,
+      "musicEnabled": true,
+      "subtitles": false,
+      "narrator": "squad5"
+    }
+  },
+  "combat": {
+    "log": [
+      {
+        "distance": 8,
+        "kind": "shotgun",
+        "visible": "shotgun"
+      },
+      {
+        "distance": 18,
+        "kind": "smg",
+        "visible": "smg"
+      },
+      {
+        "distance": 35,
+        "kind": "ar",
+        "visible": "ar"
+      },
+      {
+        "distance": 70,
+        "kind": "sniper",
+        "visible": "sniper"
+      }
+    ],
+    "hits": [
+      {
+        "kind": "ar",
+        "damage": 13.737499999999272,
+        "delay": 0.16,
+        "mag": 19
+      },
+      {
+        "kind": "smg",
+        "damage": 9.81224875321459,
+        "delay": 0.115,
+        "mag": 19
+      },
+      {
+        "kind": "shotgun",
+        "damage": 0,
+        "delay": 0.95,
+        "mag": 19
+      },
+      {
+        "kind": "sniper",
+        "damage": 44.15625,
+        "delay": 2.05,
+        "mag": 19
+      },
+      {
+        "kind": "lmg",
+        "damage": 13.736954782365501,
+        "delay": 0.19,
+        "mag": 19
+      }
+    ]
+  },
+  "air": {
+    "events": [
+      {
+        "kind": "fpv",
+        "faction": "iran",
+        "clock": 28.300000000000132
+      },
+      {
+        "kind": "fpv",
+        "faction": "usa",
+        "clock": 33.3000000000002
+      },
+      {
+        "kind": "quad",
+        "faction": "iran",
+        "clock": 46.700000000000394
+      },
+      {
+        "kind": "quad",
+        "faction": "usa",
+        "clock": 51.700000000000465
+      },
+      {
+        "kind": "agm",
+        "faction": "iran",
+        "clock": 65.10000000000058
+      },
+      {
+        "kind": "agm",
+        "faction": "usa",
+        "clock": 70.20000000000029
+      },
+      {
+        "kind": "swarm",
+        "faction": "iran",
+        "clock": 83.69999999999952
+      },
+      {
+        "kind": "swarm",
+        "faction": "usa",
+        "clock": 88.79999999999923
+      },
+      {
+        "kind": "fpv",
+        "faction": "iran",
+        "clock": 102.29999999999846
+      },
+      {
+        "kind": "fpv",
+        "faction": "usa",
+        "clock": 107.39999999999817
+      },
+      {
+        "kind": "bomber",
+        "faction": "iran",
+        "clock": 120.8999999999974
+      },
+      {
+        "kind": "jammer",
+        "faction": "usa",
+        "clock": 125.99999999999712
+      },
+      {
+        "kind": "quad",
+        "faction": "iran",
+        "clock": 139.49999999999636
+      },
+      {
+        "kind": "bomber",
+        "faction": "usa",
+        "clock": 144.59999999999607
+      },
+      {
+        "kind": "quad",
+        "faction": "usa",
+        "clock": 162.89999999999503
+      },
+      {
+        "kind": "agm",
+        "faction": "iran",
+        "clock": 167.99999999999474
+      },
+      {
+        "kind": "agm",
+        "faction": "usa",
+        "clock": 181.49999999999397
+      },
+      {
+        "kind": "fpv",
+        "faction": "iran",
+        "clock": 186.59999999999368
+      },
+      {
+        "kind": "fpv",
+        "faction": "usa",
+        "clock": 200.09999999999292
+      },
+      {
+        "kind": "swarm",
+        "faction": "iran",
+        "clock": 205.19999999999263
+      },
+      {
+        "kind": "swarm",
+        "faction": "usa",
+        "clock": 218.69999999999186
+      },
+      {
+        "kind": "quad",
+        "faction": "iran",
+        "clock": 229.79999999999123
+      },
+      {
+        "kind": "quad",
+        "faction": "usa",
+        "clock": 253.49999999998988
+      },
+      {
+        "kind": "fpv",
+        "faction": "iran",
+        "clock": 258.4999999999903
+      }
+    ],
+    "byFaction": {
+      "iran": [
+        "fpv",
+        "quad",
+        "agm",
+        "swarm",
+        "bomber"
+      ],
+      "usa": [
+        "fpv",
+        "quad",
+        "agm",
+        "swarm",
+        "jammer",
+        "bomber"
+      ]
+    },
+    "units": 0,
+    "remaining": 0
+  },
+  "errors": []
+}

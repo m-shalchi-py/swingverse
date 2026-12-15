@@ -1,0 +1,49 @@
+{
+  "before": {
+    "humans": {
+      "iran": 1,
+      "usa": 0
+    },
+    "bots": 7,
+    "teams": {
+      "iran": 4,
+      "usa": 4
+    }
+  },
+  "joined": [
+    {
+      "humans": {
+        "iran": 2,
+        "usa": 0
+      },
+      "bots": 6,
+      "teams": {
+        "iran": 4,
+        "usa": 4
+      }
+    },
+    {
+      "humans": {
+        "iran": 2,
+        "usa": 0
+      },
+      "bots": 6,
+      "teams": {
+        "iran": 4,
+        "usa": 4
+      }
+    }
+  ],
+  "left": {
+    "humans": {
+      "iran": 1,
+      "usa": 0
+    },
+    "bots": 7,
+    "teams": {
+      "iran": 4,
+      "usa": 4
+    }
+  },
+  "errors": []
+}

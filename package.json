@@ -12,6 +12,7 @@
     "pack": "node scripts/pack.mjs",
     "sound": "node scripts/sound/record.mjs",
     "build": "vite build",
+    "build:portal": "vite build --mode portal",
     "dev": "npm run build && npm run preview --",
     "preview": "node scripts/serve.mjs",
     "test": "npm run test:activity && vite build --mode test && node test/browser.mjs --local",

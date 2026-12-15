@@ -1,0 +1,1 @@
+Development-only Playwright regression tests; not required by the production server. They assume a workspace Work/Portal server on port 3000 and disable RAF to explicitly drive static rendering/gameplay. These are not FPS or long-session load tests. AI comparison also uses Work/before-gfx-teams/07.js.

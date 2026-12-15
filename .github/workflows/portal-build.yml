@@ -1,0 +1,66 @@
+name: Build the game portal
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg imagemagick libxrender1 libxi6 libxfixes3 libxxf86vm1 libsm6 libgl1 libegl1
+          npm ci --no-audit --no-fund
+      - name: Download original model bundles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out/downloads out/archives out/scans
+          gh release download uploded --repo "$GITHUB_REPOSITORY" --pattern 'renderpeople_free_*_FBX.zip' --dir out/downloads
+          python3 scripts/portal-archives.py out/downloads out/archives
+      - name: Install Blender
+        run: |
+          curl -fsSL -o /tmp/blender.tar.xz https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz
+          curl -fsSL -o /tmp/blender.sha256 https://download.blender.org/release/Blender5.2/blender-5.2.5.sha256
+          cd /tmp
+          grep 'blender-5.2.5-linux-x64.tar.xz' blender.sha256 | sed 's/blender-5.2.5-linux-x64.tar.xz/blender.tar.xz/' | sha256sum -c -
+          tar -xf blender.tar.xz
+      - name: Build character and game
+        run: |
+          /tmp/blender-5.2.5-linux-x64/blender -b -noaudio -t 4 --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/rig.py -- out/archives out/scans
+          npm run pack
+          npm run sound
+          npm run build:portal
+      - name: Assemble portal
+        run: |
+          mkdir -p portal/public/games/swingverse
+          cp -a out/portal/. portal/public/games/swingverse/
+          node - <<'JS'
+          const fs = require('fs');
+          const file = 'portal/public/games.js';
+          let text = fs.readFileSync(file, 'utf8');
+          const start = text.indexOf('"id": "swingverse"');
+          const end = text.indexOf('\n  },', start);
+          if (start < 0 || end < 0) throw Error('Swingverse entry not found');
+          const entry = text.slice(start, end);
+          if (!entry.includes('"status": "soon"')) throw Error('Unexpected Swingverse status');
+          text = text.slice(0, start) + entry.replace('"status": "soon"', '"status": "live"') + text.slice(end);
+          fs.writeFileSync(file, text);
+          JS
+          du -sh out/portal out/portal/scene out/portal/assets portal
+          node --check portal/server.js
+          node --check portal/swingverse-scene.cjs
+      - name: Upload ready-to-deploy portal
+        uses: actions/upload-artifact@v4
+        with:
+          name: barkhat-swingverse-portal
+          path: portal/
+          retention-days: 7
+          if-no-files-found: error

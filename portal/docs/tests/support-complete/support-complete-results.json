@@ -1,0 +1,160 @@
+{
+  "events": 12,
+  "rows": [
+    {
+      "event": "agm-launch",
+      "id": "support6:agm-launch",
+      "voice": "voice-103",
+      "seconds": 4.759977324263039,
+      "text": "موشک پرتاب شد! تا رسیدن به هدف، هدایت رو نگه دارید!"
+    },
+    {
+      "event": "agm-launch",
+      "id": "support7:agm-launch",
+      "voice": "voice-103",
+      "seconds": 4.639977324263039,
+      "text": "شلیک موشک تأیید شد! هدایت رو تا برخورد ادامه بدید!"
+    },
+    {
+      "event": "agm-ready",
+      "id": "support6:agm-ready",
+      "voice": "voice-103",
+      "seconds": 4.319977324263038,
+      "text": "موشک آمادهٔ پرتابه! هدف رو مشخص کنید!"
+    },
+    {
+      "event": "agm-ready",
+      "id": "support7:agm-ready",
+      "voice": "voice-103",
+      "seconds": 3.9999773242630385,
+      "text": "سامانهٔ موشکی آماده‌ست! هدف رو تعیین کنید!"
+    },
+    {
+      "event": "bomber",
+      "id": "support6:bomber",
+      "voice": "voice-103",
+      "seconds": 4.639977324263039,
+      "text": "حملهٔ هوایی شروع شد! از محدودهٔ بمباران فاصله بگیرید!"
+    },
+    {
+      "event": "bomber",
+      "id": "support7:bomber",
+      "voice": "voice-103",
+      "seconds": 5.4399773242630385,
+      "text": "عملیات بمباران آغاز شد! از مسیر حمله فاصله بگیرید!"
+    },
+    {
+      "event": "fpv-launch",
+      "id": "support6:fpv-launch",
+      "voice": "voice-103",
+      "seconds": 4.639977324263039,
+      "text": "پهپاد پرواز کرد! هدایت با شماست، هدف رو پیدا کنید!"
+    },
+    {
+      "event": "fpv-launch",
+      "id": "support7:fpv-launch",
+      "voice": "voice-103",
+      "seconds": 4.959977324263039,
+      "text": "پهپاد به پرواز دراومد! کنترل پرواز با شماست!"
+    },
+    {
+      "event": "fpv-ready",
+      "id": "support6:fpv-ready",
+      "voice": "voice-103",
+      "seconds": 4.559977324263039,
+      "text": "پهپاد آمادهٔ پروازه! منتظر فرمان شما هستیم!"
+    },
+    {
+      "event": "fpv-ready",
+      "id": "support7:fpv-ready",
+      "voice": "voice-103",
+      "seconds": 4.3999773242630384,
+      "text": "پهپاد آمادهٔ پروازه! می‌تونید اعزامش کنید!"
+    },
+    {
+      "event": "jammer",
+      "id": "support6:jammer",
+      "voice": "voice-103",
+      "seconds": 4.759977324263039,
+      "text": "سامانهٔ ضد پهپاد فعال شد! اطراف تجهیزات رو پوشش بدید!"
+    },
+    {
+      "event": "jammer",
+      "id": "support7:jammer",
+      "voice": "voice-103",
+      "seconds": 4.4799773242630385,
+      "text": "جمر روشن شد! پوشش ضد پهپاد فعاله!"
+    },
+    {
+      "event": "streak-earned",
+      "id": "support6:streak-earned",
+      "voice": "voice-103",
+      "seconds": 4.799977324263039,
+      "text": "پشتیبانی به دست آوردید! تجهیزات آمادهٔ استفاده‌ست!"
+    },
+    {
+      "event": "swarm",
+      "id": "support6:swarm",
+      "voice": "voice-103",
+      "seconds": 5.159977324263038,
+      "text": "دستهٔ پهپادها به پرواز دراومد! پشتیبانی هوایی شروع شد!"
+    },
+    {
+      "event": "swarm",
+      "id": "support7:swarm",
+      "voice": "voice-103",
+      "seconds": 5.96,
+      "text": "پرواز دستهٔ پهپادها تأیید شد! پشتیبانی هوایی در حال انجامه!"
+    },
+    {
+      "event": "uav",
+      "id": "support6:uav",
+      "voice": "voice-103",
+      "seconds": 4.719977324263039,
+      "text": "دیدبان هوایی فعال شد! منطقه رو از بالا بررسی کنید!"
+    },
+    {
+      "event": "uav",
+      "id": "support7:uav",
+      "voice": "voice-103",
+      "seconds": 4.799977324263039,
+      "text": "کوادکوپتر دیدبان به پرواز دراومد! منطقه رو بررسی کنید!"
+    },
+    {
+      "event": "swarm-ready",
+      "id": "support6:swarm-ready",
+      "voice": "voice-103",
+      "seconds": 5.4399773242630385,
+      "text": "دستهٔ پهپادها آمادهٔ پروازه! منتظر فرمان شما هستیم!"
+    },
+    {
+      "event": "swarm-ready",
+      "id": "support7:swarm-ready",
+      "voice": "voice-103",
+      "seconds": 4.679977324263039,
+      "text": "دستهٔ پهپادها آماده‌ست! می‌تونید فرمان پرواز بدید!"
+    },
+    {
+      "event": "bomber-ready",
+      "id": "support6:bomber-ready",
+      "voice": "voice-103",
+      "seconds": 4.599977324263039,
+      "text": "بمب‌افکن آمادهٔ اعزامه! هدف رو مشخص کنید!"
+    },
+    {
+      "event": "bomber-ready",
+      "id": "support7:bomber-ready",
+      "voice": "voice-103",
+      "seconds": 4.4799773242630385,
+      "text": "بمب‌افکن آماده‌ست! منتظر فرمان حمله هستیم!"
+    },
+    {
+      "event": "uav-ready",
+      "id": "support6:uav-ready",
+      "voice": "voice-103",
+      "seconds": 5.4799773242630385,
+      "text": "کوادکوپتر دیدبان آمادهٔ پروازه! منتظر فرمان شما هستیم!"
+    }
+  ],
+  "errors": []
+}

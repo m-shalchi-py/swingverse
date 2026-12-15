@@ -1,0 +1,55 @@
+{
+  "result": {
+    "defaultDuration": 180,
+    "marchSeconds": 264.8159863945578,
+    "actualCaptureHonor": {
+      "name": "سردار تنگسیری",
+      "mono": "ت",
+      "tier": 0,
+      "index": 0,
+      "faction": "iran",
+      "objective": 6
+    },
+    "captures": 1,
+    "objective": 6.499999999999993,
+    "rendered": "تالار افتخارات • نشان یادبود درون بازیسردار تنگسیریشبح_اوریگامی1 مشارکت مؤثر در تصرف • 6 ثانیه اقدام هدف‌محور • 0 حذف✦  ت  ━━مونوگرام طراحی‌شده؛ نه امضای واقعی • ارزیابی عملکرد شما در همین مسابقهتصویرسازی از مرجع: تصویرسازی هوش مصنوعی؛ مرجع: Fatemeh Rastkhiz • CC BY 4.0 • منبع عکس",
+    "portrait": true,
+    "music": {
+      "playing": 0
+    }
+  },
+  "rounds": [
+    {
+      "mode": "domination",
+      "early": "playing",
+      "end": "ended"
+    },
+    {
+      "mode": "tdm",
+      "early": "playing",
+      "end": "ended"
+    },
+    {
+      "mode": "threeway",
+      "early": "playing",
+      "end": "ended"
+    },
+    {
+      "mode": "ffa",
+      "early": "playing",
+      "end": "ended"
+    }
+  ],
+  "replay": {
+    "phase": "playing",
+    "time": 180,
+    "honor": 0
+  },
+  "spawn": {
+    "hp": 100,
+    "first": 100,
+    "afterShot": 100,
+    "floor": 3.5
+  },
+  "errors": []
+}

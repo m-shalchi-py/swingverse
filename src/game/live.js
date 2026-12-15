@@ -25,6 +25,7 @@ export const spoken = n => n.toLocaleString('en')+' playing now, open leaderboar
 // The count, or null when it cannot be had: no database, an error, a slow
 // answer or no network.
 export async function ask(get = globalThis.fetch) {
+  if (typeof __PORTAL__ !== 'undefined' && __PORTAL__) return null
   const control = new AbortController()
   const timer = setTimeout(()=>control.abort(),8000)
   try {

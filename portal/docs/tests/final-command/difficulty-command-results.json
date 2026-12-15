@@ -1,0 +1,549 @@
+{
+  "difficulty": [
+    {
+      "level": "relaxed",
+      "rules": {
+        "switchTime": 0.9,
+        "weaponHold": 5,
+        "cadence": 1.22,
+        "reload": 1.12,
+        "burstPause": 0.65,
+        "sniperAt": 60,
+        "shotgunAt": 10,
+        "smgAt": 21,
+        "first": 1.5,
+        "cooldown": 1.6,
+        "teamGap": 29,
+        "globalGap": 8,
+        "cap": 4,
+        "swarm": 2,
+        "flight": 1.2,
+        "grenade": 55,
+        "quadCadence": 1.5,
+        "defenseCadence": 0.85,
+        "commandGap": 26000
+      },
+      "weapons": [
+        {
+          "distance": 8,
+          "weapon": "shotgun",
+          "switchDelay": 0.9
+        },
+        {
+          "distance": 18,
+          "weapon": "smg",
+          "switchDelay": 0.9
+        },
+        {
+          "distance": 35,
+          "weapon": "ar",
+          "switchDelay": 0.9
+        },
+        {
+          "distance": 85,
+          "weapon": "sniper",
+          "switchDelay": 0.9
+        },
+        {
+          "distance": 35,
+          "phase": "sustained",
+          "weapon": "lmg"
+        }
+      ],
+      "weaponReload": 3.5840000000000005,
+      "events": [
+        {
+          "kind": "fpv",
+          "faction": "iran",
+          "clock": 42.20000000000006,
+          "count": 1
+        },
+        {
+          "kind": "fpv",
+          "faction": "usa",
+          "clock": 50.20000000000017,
+          "count": 1
+        },
+        {
+          "kind": "quad",
+          "faction": "iran",
+          "clock": 71.40000000000047,
+          "count": 1
+        },
+        {
+          "kind": "quad",
+          "faction": "usa",
+          "clock": 79.40000000000059,
+          "count": 1
+        },
+        {
+          "kind": "agm",
+          "faction": "iran",
+          "clock": 100.60000000000089,
+          "count": 1
+        },
+        {
+          "kind": "agm",
+          "faction": "usa",
+          "clock": 108.600000000001,
+          "count": 1
+        },
+        {
+          "kind": "swarm",
+          "faction": "iran",
+          "clock": 129.80000000000118,
+          "count": 2
+        },
+        {
+          "kind": "swarm",
+          "faction": "usa",
+          "clock": 138.0000000000007,
+          "count": 2
+        },
+        {
+          "kind": "fpv",
+          "faction": "iran",
+          "clock": 159.3999999999995,
+          "count": 1
+        },
+        {
+          "kind": "bomber",
+          "faction": "usa",
+          "clock": 167.59999999999903,
+          "count": 1
+        },
+        {
+          "kind": "bomber",
+          "faction": "iran",
+          "clock": 188.9999999999978,
+          "count": 1
+        },
+        {
+          "kind": "fpv",
+          "faction": "usa",
+          "clock": 197.19999999999735,
+          "count": 1
+        }
+      ],
+      "botCount": 7
+    },
+    {
+      "level": "standard",
+      "rules": {
+        "switchTime": 0.65,
+        "weaponHold": 4,
+        "cadence": 1,
+        "reload": 1,
+        "burstPause": 0.45,
+        "sniperAt": 48,
+        "shotgunAt": 12,
+        "smgAt": 23,
+        "first": 1,
+        "cooldown": 1,
+        "teamGap": 18,
+        "globalGap": 5,
+        "cap": 7,
+        "swarm": 3,
+        "flight": 1,
+        "grenade": 36,
+        "quadCadence": 1.15,
+        "defenseCadence": 0.65,
+        "commandGap": 20000
+      },
+      "weapons": [
+        {
+          "distance": 8,
+          "weapon": "shotgun",
+          "switchDelay": 0.65
+        },
+        {
+          "distance": 18,
+          "weapon": "smg",
+          "switchDelay": 0.65
+        },
+        {
+          "distance": 35,
+          "weapon": "ar",
+          "switchDelay": 0.65
+        },
+        {
+          "distance": 85,
+          "weapon": "sniper",
+          "switchDelay": 0.65
+        },
+        {
+          "distance": 35,
+          "phase": "sustained",
+          "weapon": "lmg"
+        }
+      ],
+      "weaponReload": 3.2,
+      "events": [
+        {
+          "kind": "fpv",
+          "faction": "iran",
+          "clock": 28.39999999999993,
+          "count": 1
+        },
+        {
+          "kind": "fpv",
+          "faction": "usa",
+          "clock": 33.399999999999935,
+          "count": 1
+        },
+        {
+          "kind": "quad",
+          "faction": "iran",
+          "clock": 46.800000000000125,
+          "count": 1
+        },
+        {
+          "kind": "quad",
+          "faction": "usa",
+          "clock": 51.800000000000196,
+          "count": 1
+        },
+        {
+          "kind": "agm",
+          "faction": "iran",
+          "clock": 65.20000000000039,
+          "count": 1
+        },
+        {
+          "kind": "agm",
+          "faction": "usa",
+          "clock": 70.20000000000046,
+          "count": 1
+        },
+        {
+          "kind": "swarm",
+          "faction": "iran",
+          "clock": 83.60000000000065,
+          "count": 3
+        },
+        {
+          "kind": "swarm",
+          "faction": "usa",
+          "clock": 88.60000000000072,
+          "count": 3
+        },
+        {
+          "kind": "fpv",
+          "faction": "iran",
+          "clock": 102.00000000000091,
+          "count": 1
+        },
+        {
+          "kind": "fpv",
+          "faction": "usa",
+          "clock": 107.00000000000098,
+          "count": 1
+        },
+        {
+          "kind": "bomber",
+          "faction": "iran",
+          "clock": 120.40000000000117,
+          "count": 1
+        },
+        {
+          "kind": "jammer",
+          "faction": "usa",
+          "clock": 125.40000000000124,
+          "count": 0
+        },
+        {
+          "kind": "quad",
+          "faction": "iran",
+          "clock": 139.00000000000065,
+          "count": 1
+        },
+        {
+          "kind": "bomber",
+          "faction": "usa",
+          "clock": 144.20000000000036,
+          "count": 1
+        },
+        {
+          "kind": "quad",
+          "faction": "usa",
+          "clock": 162.5999999999993,
+          "count": 1
+        },
+        {
+          "kind": "jammer",
+          "faction": "iran",
+          "clock": 167.79999999999902,
+          "count": 0
+        },
+        {
+          "kind": "agm",
+          "faction": "usa",
+          "clock": 180.79999999999828,
+          "count": 1
+        },
+        {
+          "kind": "agm",
+          "faction": "iran",
+          "clock": 185.99999999999798,
+          "count": 1
+        },
+        {
+          "kind": "fpv",
+          "faction": "usa",
+          "clock": 198.99999999999724,
+          "count": 1
+        }
+      ],
+      "botCount": 7
+    },
+    {
+      "level": "veteran",
+      "rules": {
+        "switchTime": 0.5,
+        "weaponHold": 3,
+        "cadence": 0.92,
+        "reload": 0.95,
+        "burstPause": 0.32,
+        "sniperAt": 44,
+        "shotgunAt": 13,
+        "smgAt": 25,
+        "first": 0.8,
+        "cooldown": 0.8,
+        "teamGap": 15,
+        "globalGap": 4,
+        "cap": 7,
+        "swarm": 3,
+        "flight": 0.9,
+        "grenade": 30,
+        "quadCadence": 1,
+        "defenseCadence": 0.55,
+        "commandGap": 14000
+      },
+      "weapons": [
+        {
+          "distance": 8,
+          "weapon": "shotgun",
+          "switchDelay": 0.5
+        },
+        {
+          "distance": 18,
+          "weapon": "smg",
+          "switchDelay": 0.5
+        },
+        {
+          "distance": 35,
+          "weapon": "ar",
+          "switchDelay": 0.5
+        },
+        {
+          "distance": 85,
+          "weapon": "sniper",
+          "switchDelay": 0.5
+        },
+        {
+          "distance": 35,
+          "phase": "sustained",
+          "weapon": "lmg"
+        }
+      ],
+      "weaponReload": 3.04,
+      "events": [
+        {
+          "kind": "fpv",
+          "faction": "iran",
+          "clock": 22.99999999999995,
+          "count": 1
+        },
+        {
+          "kind": "fpv",
+          "faction": "usa",
+          "clock": 27.199999999999935,
+          "count": 1
+        },
+        {
+          "kind": "quad",
+          "faction": "iran",
+          "clock": 38,
+          "count": 1
+        },
+        {
+          "kind": "quad",
+          "faction": "usa",
+          "clock": 42.600000000000065,
+          "count": 1
+        },
+        {
+          "kind": "agm",
+          "faction": "iran",
+          "clock": 53.200000000000216,
+          "count": 1
+        },
+        {
+          "kind": "agm",
+          "faction": "usa",
+          "clock": 57.80000000000028,
+          "count": 1
+        },
+        {
+          "kind": "swarm",
+          "faction": "iran",
+          "clock": 68.40000000000043,
+          "count": 3
+        },
+        {
+          "kind": "swarm",
+          "faction": "usa",
+          "clock": 73.0000000000005,
+          "count": 3
+        },
+        {
+          "kind": "fpv",
+          "faction": "iran",
+          "clock": 83.60000000000065,
+          "count": 1
+        },
+        {
+          "kind": "fpv",
+          "faction": "usa",
+          "clock": 88.20000000000071,
+          "count": 1
+        },
+        {
+          "kind": "bomber",
+          "faction": "iran",
+          "clock": 98.80000000000086,
+          "count": 1
+        },
+        {
+          "kind": "jammer",
+          "faction": "usa",
+          "clock": 103.40000000000093,
+          "count": 0
+        },
+        {
+          "kind": "quad",
+          "faction": "iran",
+          "clock": 114.00000000000108,
+          "count": 1
+        },
+        {
+          "kind": "bomber",
+          "faction": "usa",
+          "clock": 118.60000000000115,
+          "count": 1
+        },
+        {
+          "kind": "agm",
+          "faction": "iran",
+          "clock": 133.40000000000097,
+          "count": 1
+        },
+        {
+          "kind": "quad",
+          "faction": "usa",
+          "clock": 137.60000000000073,
+          "count": 1
+        },
+        {
+          "kind": "fpv",
+          "faction": "iran",
+          "clock": 149.00000000000009,
+          "count": 1
+        },
+        {
+          "kind": "agm",
+          "faction": "usa",
+          "clock": 153.19999999999985,
+          "count": 1
+        },
+        {
+          "kind": "swarm",
+          "faction": "iran",
+          "clock": 164.5999999999992,
+          "count": 3
+        },
+        {
+          "kind": "fpv",
+          "faction": "usa",
+          "clock": 168.79999999999896,
+          "count": 1
+        },
+        {
+          "kind": "swarm",
+          "faction": "usa",
+          "clock": 184.39999999999807,
+          "count": 3
+        },
+        {
+          "kind": "quad",
+          "faction": "iran",
+          "clock": 188.59999999999783,
+          "count": 1
+        }
+      ],
+      "botCount": 7
+    }
+  ],
+  "own": {
+    "id": "P_xf7346jq",
+    "assigned": "P_xf7346jq",
+    "allowed": true,
+    "automaticVoice": false,
+    "orders": [
+      {
+        "auto": true,
+        "faction": "usa",
+        "issuer": "bot_4",
+        "id": "bot-order:usa:1"
+      }
+    ]
+  },
+  "manual": {
+    "accepted": true,
+    "rejected": true,
+    "current": "cover",
+    "voice": null,
+    "queue": []
+  },
+  "delegation": [
+    {
+      "allowed": false,
+      "automaticVoice": false,
+      "assigned": "P_t0t3mshu"
+    },
+    {
+      "allowed": true,
+      "automaticVoice": false,
+      "assigned": "P_t0t3mshu"
+    }
+  ],
+  "after": {
+    "orders": [
+      {
+        "auto": true,
+        "faction": "usa",
+        "issuer": "bot_4",
+        "id": "bot-order:usa:1"
+      },
+      {
+        "auto": false,
+        "faction": "iran",
+        "issuer": "P_xf7346jq",
+        "id": "P_xf7346jq:order:2"
+      },
+      {
+        "auto": false,
+        "faction": "iran",
+        "issuer": "P_t0t3mshu",
+        "id": "P_xf7346jq:order:3"
+      }
+    ],
+    "botIssuers": [
+      "P_t0t3mshu",
+      "P_t0t3mshu",
+      "P_t0t3mshu"
+    ],
+    "kind": "retreat"
+  },
+  "errors": []
+}

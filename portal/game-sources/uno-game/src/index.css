@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Lalezar", "Vazirmatn", sans-serif;
+  --font-sans: "Vazirmatn", ui-sans-serif, sans-serif;
+
+  --color-uno-red: #ed1c24;
+  --color-uno-yellow: #ffc21f;
+  --color-uno-green: #00a651;
+  --color-uno-blue: #0060c9;
+  --color-ink: #05070d;
+  --color-ink-2: #0b1020;
+  --color-ink-3: #141c30;
+  --color-cream: #fdf3df;
+
+  --shadow-cardpanel: 0 24px 60px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #05070d;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #eaf0ff;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+/* ---------- glass / panel looks ---------- */
+.panel {
+  background: linear-gradient(160deg, rgba(24, 33, 55, 0.86), rgba(8, 12, 22, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: var(--shadow-cardpanel);
+  backdrop-filter: blur(10px);
+}
+
+.panel-hot {
+  background: linear-gradient(160deg, rgba(255, 194, 31, 0.16), rgba(237, 28, 36, 0.12));
+  border: 1px solid rgba(255, 194, 31, 0.35);
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.2, 1.2), box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.12);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 0%, rgba(255, 255, 255, 0.45), transparent 55%);
+  opacity: 0.35;
+}
+
+/* ---------- animations ---------- */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.anim-floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.9);
+  }
+  60% {
+    transform: translateY(-3px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.anim-pop {
+  animation: pop-in 0.38s cubic-bezier(0.2, 0.9, 0.2, 1.2) both;
+}
+
+@keyframes slide-side {
+  0% {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.anim-slide {
+  animation: slide-side 0.3s ease both;
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-6deg) scale(1);
+  }
+  25% {
+    transform: rotate(7deg) scale(1.08);
+  }
+  50% {
+    transform: rotate(-4deg) scale(1.14);
+  }
+  75% {
+    transform: rotate(5deg) scale(1.05);
+  }
+}
+.anim-wobble {
+  animation: wobble 0.7s ease-in-out;
+}
+
+@keyframes shout {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-14deg);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.25) rotate(6deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1) rotate(-3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5) rotate(0deg);
+  }
+}
+.anim-shout {
+  animation: shout 1.5s cubic-bezier(0.2, 0.9, 0.2, 1.1) forwards;
+}
+
+@keyframes glowpulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    box-shadow: 0 0 0 0 rgba(255, 194, 31, 0.5);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 26px 4px rgba(255, 194, 31, 0.35);
+  }
+}
+.anim-glow {
+  animation: glowpulse 1.6s ease-in-out infinite;
+}
+
+@keyframes ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+.anim-ring {
+  animation: ring 1s ease-out forwards;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.22) 45%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 2.6s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.no-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 99px;
+}
+.no-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.text-shadow-hard {
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.6);
+}

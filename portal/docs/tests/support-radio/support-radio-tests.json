@@ -1,0 +1,59 @@
+{
+  "results": [
+    {
+      "playing": "fpv-ready",
+      "clip": "support6:fpv-ready",
+      "speaker": "پشتیبانی",
+      "error": ""
+    },
+    {
+      "playing": "fpv-launch",
+      "clip": "support6:fpv-launch",
+      "speaker": "پشتیبانی",
+      "error": ""
+    },
+    {
+      "playing": "agm-ready",
+      "clip": "support6:agm-ready",
+      "speaker": "پشتیبانی",
+      "error": ""
+    },
+    {
+      "playing": "agm-launch",
+      "clip": "support6:agm-launch",
+      "speaker": "پشتیبانی",
+      "error": ""
+    },
+    {
+      "playing": "swarm-ready",
+      "clip": "support6:swarm-ready",
+      "speaker": "پشتیبانی",
+      "error": ""
+    },
+    {
+      "playing": "swarm",
+      "clip": "support6:swarm",
+      "speaker": "پشتیبانی",
+      "error": ""
+    },
+    {
+      "playing": "bomber-ready",
+      "clip": "support6:bomber-ready",
+      "speaker": "پشتیبانی",
+      "error": ""
+    },
+    {
+      "playing": "bomber",
+      "clip": "support6:bomber",
+      "speaker": "پشتیبانی",
+      "error": ""
+    }
+  ],
+  "failed": {
+    "before": 3,
+    "after": 3,
+    "queue": 0
+  },
+  "explicitChoiceRetained": true,
+  "errors": []
+}

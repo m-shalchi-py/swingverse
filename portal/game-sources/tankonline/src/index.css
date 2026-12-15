@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Vazirmatn", sans-serif;
+  color-scheme: dark;
+  background: #080a08;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #080a08;
+  font-family: "Vazirmatn", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.font-game,
+.font-game * {
+  font-family: "Vazirmatn", sans-serif;
+}
+
+/* Digits, codes and counters use the technical face */
+.font-game .num {
+  font-family: "Orbitron", "Vazirmatn", sans-serif;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid #e8c46a;
+  outline-offset: 2px;
+}
+
+/* ---------- surfaces ---------- */
+.surface {
+  background: rgba(17, 22, 16, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+}
+
+.hud-surface {
+  background: rgba(9, 12, 9, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+}
+
+.menu-bg {
+  background:
+    radial-gradient(900px 480px at 80% -10%, rgba(132, 150, 84, 0.16), transparent 62%),
+    radial-gradient(720px 420px at 0% 110%, rgba(232, 196, 106, 0.07), transparent 60%),
+    #0a0d0a;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s, transform 0.06s;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #e8c46a;
+  color: #17130a;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #f2d589;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e8e5d8;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.24);
+}
+
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 10px;
+}
+
+/* ---------- selectable tile ---------- */
+.choice {
+  text-align: right;
+  color: #e8e5d8;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.choice:hover {
+  border-color: rgba(232, 196, 106, 0.5);
+}
+
+.choice[aria-pressed="true"] {
+  background: rgba(232, 196, 106, 0.11);
+  border-color: #e8c46a;
+}
+
+/* ---------- inputs ---------- */
+.field {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  color: #f2efe3;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+}
+
+.field:focus {
+  outline: none;
+  border-color: #e8c46a;
+}
+
+input[type="range"] {
+  accent-color: #e8c46a;
+  cursor: pointer;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.fade-in {
+  animation: fade-in 0.2s ease-out both;
+}

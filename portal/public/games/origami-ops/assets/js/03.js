@@ -1,0 +1,1 @@
+/* Online transport is served by the same-origin Node.js relay; no external PeerJS/STUN. */

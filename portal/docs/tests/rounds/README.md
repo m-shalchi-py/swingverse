@@ -1,0 +1,1 @@
+Controlled Chromium browser tests. Test-only dependency: playwright, not required by the production server. Scripts assume execution from workspace root with Work/node_modules/playwright and the portal listening on port 3000. They disable RAF and explicitly drive relevant gameplay paths; they are not FPS or long-session benchmarks.

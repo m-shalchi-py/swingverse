@@ -1,0 +1,10 @@
+
+
+
+html,body{font-family:'Vazirmatn',Tahoma,Arial,sans-serif;}
+button,input,select,textarea,summary{font-family:inherit;}
+.font-tech{font-family:'Chakra Petch','Vazirmatn',Tahoma,sans-serif;}
+#simple-home,#settings-workspace,#simple-advanced,#pause-overlay{font-family:'Vazirmatn',Tahoma,Arial,sans-serif;}
+#simple-invite,#input-room{font-family:'Chakra Petch','Vazirmatn',monospace;letter-spacing:.02em;}
+
+

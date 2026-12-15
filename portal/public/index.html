@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>برخط بازی</title>
+<meta name="description" content="بازی‌های آنلاین، یک‌جا و رایگان">
+<link rel="preload" href="fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=origami-no-export-v4"><link rel="stylesheet" href="css/style.css?v=origami-no-export-v4">
+<script>
+/* شبکه‌ی ایمنی: اگر اسکریپت‌ها لود نشدند، لودینگ برای همیشه نماند و خطا نشان داده شود. */
+(function(){
+  function done(msg){var l=document.getElementById("loader");if(!l)return;l.classList.add("done");
+    if(msg){var d=document.createElement("div");d.dir="ltr";d.style.cssText="position:fixed;inset:auto 12px 12px;z-index:9999;padding:12px 16px;border-radius:12px;background:#272C3A;color:#fff;font:13px monospace;white-space:pre-wrap";d.textContent=msg;document.body.appendChild(d);}}
+  window.addEventListener("error",function(e){var t=e.target;
+    if(t&&t.src){done("Failed to load: "+t.src);}else{done("JS error: "+e.message+" ("+(e.filename||"").split("/").pop()+":"+e.lineno+")");}},true);
+  setTimeout(function(){done(typeof site==="undefined"||typeof games==="undefined"?"site.config.js or games.js did not load":"")},6000);
+})();
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%236D7CFF%27/%3E%3Cstop offset=%271%27 stop-color=%27%232BB6A3%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Cg transform=%27translate(10 10) scale(1.83)%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9 6.2a4.2 4.2 0 0 1 6 0M6.8 3.8a7.6 7.6 0 0 1 10.4 0%27/%3E%3Cpath d=%27M7.2 9.5h9.6a4 4 0 0 1 3.9 4.8l-.7 3.2a2.2 2.2 0 0 1-3.8.9L14.7 16.5H9.3L7.6 18.4a2.2 2.2 0 0 1-3.8-.9l-.7-3.2a4 4 0 0 1 4.1-4.8z%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/lalezar-arabic.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ico-logo" viewBox="0 0 24 24"><path d="M9 6.2a4.2 4.2 0 0 1 6 0M6.8 3.8a7.6 7.6 0 0 1 10.4 0"/><path d="M7.2 9.5h9.6a4 4 0 0 1 3.9 4.8l-.7 3.2a2.2 2.2 0 0 1-3.8.9L14.7 16.5H9.3L7.6 18.4a2.2 2.2 0 0 1-3.8-.9l-.7-3.2a4 4 0 0 1 4.1-4.8z"/><path d="M8.3 12v3M6.8 13.5h3"/><path d="M15.6 12.4h.01M17.6 14.4h.01"/></symbol></svg>
+<div class="loader" id="loader"><div class="loader__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-logo"/></svg></div><div class="loader__name" id="loaderName">برخط بازی</div><div class="loader__bar"><i></i></div></div>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="shape s1"></i><i class="shape s2"></i><i class="shape s3"></i><i class="shape s4"></i><div class="spot" id="spot"></div></div>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="صفحات">
+    <a class="logo" href="#"><span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-logo"/></svg></span><span class="logo__name" id="logoName"></span></a>
+    <nav class="side__nav" id="sideNav"></nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <header class="header"><div class="header__in">
+      <button class="ibtn" id="menu" aria-label="باز و بسته کردن منو"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <a class="logo logo--top" href="#" aria-label="صفحه‌ی اصلی"><span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-logo"/></svg></span><span class="logo__name" id="logoNameTop"></span></a>
+      <span class="online-pill" id="onlinePill" hidden title="تعداد کاربران آنلاین"><i></i><b id="onlineN">۰</b><span class="online-pill__t">نفر آنلاین</span></span>
+      <form class="search" id="searchForm" role="search" autocomplete="off"><button class="search__go" type="submit" aria-label="جستجو"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button><input id="q" type="search" placeholder="جستجوی بازی" aria-label="جستجوی بازی" autocomplete="off"><div class="sdrop" id="sdrop" hidden role="listbox"></div></form>
+      <button class="ibtn" id="chatBtn" aria-label="چت‌روم" title="چت‌روم"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.2A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></button>
+      <button class="ibtn" id="voiceBtn" aria-label="تماس صوتی" aria-expanded="false" title="تماس صوتی"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button class="ibtn" id="theme" aria-label="تغییر تم"></button>
+    </div></header>
+    <main class="wrap" id="page">
+      <section class="player" id="player" hidden aria-label="صفحه‌ی بازی"></section>
+      <section class="hero" id="hero" aria-label="بازی‌های ویژه"></section>
+      <div class="stats" id="stats"></div>
+      <section class="section reveal" id="all">
+        <div class="section__head"><h2 id="allTitle">همه‌ی بازی‌ها</h2></div>
+        <div class="filters" id="filters"></div>
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="empty" hidden>بازی‌ای پیدا نشد. جستجو یا فیلترها را تغییر بده.</p>
+      </section>
+      <div id="rails"></div>
+      <section class="chat" id="chat" hidden aria-label="چت‌روم"></section>
+    </main>
+    <footer class="footer" id="footer"></footer>
+  </div>
+</div>
+<script src="site.config.js?v=origami-no-export-v4"></script>
+<script src="games.js?v=origami-no-export-v4"></script>
+<script src="js/live.js?v=origami-no-export-v4"></script>
+<script src="js/main.js?v=origami-no-export-v4"></script>
+<script src="js/chat.js?v=origami-no-export-v4"></script>
+<script src="js/voice.js?v=origami-no-export-v4"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ابزار افزودن بازی</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<style>
+/* ابزار افزودن بازی: فقط فایل games.js را می‌سازد؛ روی سایت چیزی تغییر نمی‌دهد. */
+*{box-sizing:border-box}body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:1200px;margin:auto;padding:24px}h1{margin:0 0 4px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:260px 1fr;gap:24px;margin-top:24px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px}
+.list button{display:flex;justify-content:space-between;gap:8px;width:100%;padding:10px 12px;margin-bottom:6px;border-radius:12px;border:1px solid var(--border);background:var(--raised);color:inherit;font:inherit;cursor:pointer;text-align:start}
+.list button.on{border-color:var(--accent)}
+label{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--text);background:var(--raised);border:1px solid var(--border);border-radius:12px;padding:9px 12px;width:100%}
+input[type=color]{padding:2px;height:40px}input[type=checkbox]{width:auto}
+textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+.inline{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.inline label{display:flex;align-items:center;gap:6px;color:var(--text)}
+.btn{padding:10px 18px;border-radius:12px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.soft{background:var(--raised);color:var(--text);border:1px solid var(--border)}.btn.red{background:#d9566b}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.files{padding:14px;border-radius:14px;background:var(--raised);font-family:monospace;direction:ltr;text-align:left;font-size:.85rem;margin-bottom:14px;white-space:pre-line}
+.prev{width:150px;aspect-ratio:4/5;border-radius:20px;background-size:cover;background-position:center;border:1px solid var(--border)}
+pre{direction:ltr;text-align:left;max-height:320px;overflow:auto;background:var(--raised);padding:14px;border-radius:14px;font-size:.8rem}
+</style>
+</head>
+<body><div class="wrap">
+<h1>ابزار افزودن بازی</h1>
+<p class="muted">فرم را پر کن و فایل <b>games.js</b> جدید را دانلود کن. آن را جای فایل قدیمی در پوشه‌ی سایت بگذار و دوباره آپلود کن. این صفحه خودش چیزی روی سایت تغییر نمی‌دهد.</p>
+<div class="grid">
+ <div class="box list"><button class="soft" id="newBtn" style="justify-content:center;background:var(--accent);color:#fff">+ بازی جدید</button><div id="list"></div>
+  <button id="resetBtn" style="justify-content:center">بازنشانی از games.js</button></div>
+ <div>
+  <form class="box" id="f" autocomplete="off">
+   <div class="row"><label>شناسه (لاتین، بدون فاصله؛ اسم پوشه‌ی بازی)<input id="id" required pattern="[a-z0-9-]+" placeholder="drone-warfare"></label><label>نام بازی<input id="title" required></label></div>
+   <div class="row"><label>توضیح کوتاه (روی کارت)<input id="shortDesc" required></label><label>دسته‌بندی (ژانر)<input id="genre" list="genres" required></label><datalist id="genres"></datalist></div>
+   <label style="margin-bottom:14px">توضیح کامل (صفحه‌ی بازی)<textarea id="longDesc"></textarea></label>
+   <div class="row"><label>برچسب‌ها (با ویرگول)<input id="tags" placeholder="سه‌بعدی، پهپاد"></label>
+    <label>حالت بازی<select id="players"><option value="single">تک‌نفره</option><option value="multi">چندنفره محلی</option><option value="both">تک‌نفره و محلی</option><option value="online">چندنفره آنلاین</option></select></label>
+    <label>جهت صفحه<select id="orientation"><option value="landscape">افقی</option><option value="portrait">عمودی</option><option value="any">هر دو</option></select></label></div>
+   <div class="inline" style="margin-bottom:14px"><span class="muted">دستگاه:</span><label><input type="checkbox" id="pDesktop" checked>دسکتاپ</label><label><input type="checkbox" id="pMobile">موبایل</label>
+    <label><input type="checkbox" id="featured">نمایش در بنر اصلی</label>
+    <label style="display:flex;align-items:center;gap:6px;color:var(--text)">وضعیت<select id="status" style="width:auto"><option value="live">قابل‌بازی</option><option value="soon">به‌زودی</option></select></label></div>
+   <div class="row"><label>رنگ اصلی<input type="color" id="accent" value="#6d7cff"></label><label>رنگ ۱ کاور<input type="color" id="c1" value="#6d7cff"></label><label>رنگ ۲<input type="color" id="c2" value="#2bb6a3"></label><label>رنگ ۳<input type="color" id="c3" value="#2b2f4a"></label><label>تاریخ افزودن<input type="date" id="addedAt"></label></div>
+   <label style="margin-bottom:14px">راهنمای کنترل‌ها (هر خط: کلیدها با فاصله | توضیح) مثال: W A S D | حرکت<textarea id="controls"></textarea></label>
+   <div class="row"><label>عکس کارت (اختیاری، مسیر)<input id="image" placeholder="/games/ID/cover.webp"></label><label>بنر بزرگ (اختیاری، مسیر)<input id="banner" placeholder="/games/ID/banner.webp"></label></div>
+   <div class="files" id="files"></div>
+   <div style="display:flex;gap:18px;align-items:end;flex-wrap:wrap"><div class="prev" id="prev"></div><span class="muted">عکس کارت: ۴:۵ (مثلاً ۸۰۰×۱۰۰۰)، WebP یا JPG، زیر ۱۵۰ کیلوبایت. بنر: ۱۶:۹ (مثلاً ۱۶۰۰×۹۰۰). اگر عکسی نگذاری، کاور خودکار از سه رنگ ساخته می‌شود.</span></div>
+   <div class="btns"><button class="btn" type="submit">ذخیره در لیست</button><button class="btn red" type="button" id="delBtn">حذف این بازی</button></div>
+  </form>
+  <div class="box" style="margin-top:24px"><h3 style="margin-top:0">خروجی: games.js</h3><pre id="out"></pre>
+   <div class="btns"><button class="btn" id="dl">دانلود games.js</button><button class="btn soft" id="cp">کپی متن</button></div></div>
+ </div>
+</div></div>
+<script src="../games.js"></script>
+<script>
+const KEY = "gx:admin:games", $ = s => document.querySelector(s), v = id => $("#" + id);
+let list = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || JSON.parse(JSON.stringify(games)); } catch { return JSON.parse(JSON.stringify(games)); } })();
+let cur = -1;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} };
+const HEAD = `// لیست بازی‌ها (فقط داده). این فایل را با صفحه‌ی /admin/ می‌سازی یا دستی ویرایش می‌کنی.
+// هر بازی: id, title, shortDesc, longDesc, genre, tags[], players ("single"|"multi"|"both"|"online"),
+// platforms[], orientation, cover{colors[3], image, banner}, accent, path, controls[{keys[],label}],
+// status ("live"|"soon"), featured, addedAt
+`;
+function out() { $("#out").textContent = HEAD + "const games = " + JSON.stringify(list, null, 2) + ";\n"; }
+function renderList() {
+  $("#list").innerHTML = list.map((g, i) => `<button class="${i === cur ? "on" : ""}" data-i="${i}"><span>${g.title}</span><small class="muted">${g.status === "soon" ? "به‌زودی" : "فعال"}</small></button>`).join("");
+  $("#genres").innerHTML = [...new Set(list.map(g => g.genre))].map(x => `<option value="${x}">`).join("");
+}
+function files() {
+  const id = v("id").value || "ID";
+  $("#files").textContent = `فایل‌هایی که باید در پوشه‌ی سایت بگذاری:\ngames/${id}/index.html   ← خود بازی (الزامی)\n` + (v("image").value ? `${v("image").value.replace(/^\//, "")}   ← عکس کارت\n` : "") + (v("banner").value ? `${v("banner").value.replace(/^\//, "")}   ← بنر` : "");
+  $("#prev").style.backgroundImage = v("image").value ? `url(${v("image").value}),linear-gradient(135deg,${v("c1").value},${v("c2").value},${v("c3").value})` : `linear-gradient(135deg,${v("c1").value},${v("c2").value},${v("c3").value})`;
+}
+function fill(g) {
+  g = g || { id: "", title: "", shortDesc: "", longDesc: "", genre: "", tags: [], players: "single", platforms: ["desktop"], orientation: "landscape", cover: { colors: ["#6d7cff", "#2bb6a3", "#2b2f4a"], image: "", banner: "" }, accent: "#6d7cff", controls: [], status: "live", featured: false, addedAt: new Date().toISOString().slice(0, 10) };
+  v("id").value = g.id; v("title").value = g.title; v("shortDesc").value = g.shortDesc; v("longDesc").value = g.longDesc || ""; v("genre").value = g.genre;
+  v("tags").value = (g.tags || []).join("، "); v("players").value = g.players; v("orientation").value = g.orientation || "landscape";
+  v("pDesktop").checked = g.platforms.includes("desktop"); v("pMobile").checked = g.platforms.includes("mobile");
+  v("featured").checked = !!g.featured; v("status").value = g.status; v("accent").value = g.accent;
+  [v("c1").value, v("c2").value, v("c3").value] = g.cover.colors; v("image").value = g.cover.image || ""; v("banner").value = g.cover.banner || "";
+  v("addedAt").value = g.addedAt; v("controls").value = (g.controls || []).map(c => c.keys.join(" ") + " | " + c.label).join("\n"); files();
+}
+$("#f").addEventListener("input", files);
+$("#list").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (!b) return; cur = +b.dataset.i; fill(list[cur]); renderList(); });
+$("#newBtn").onclick = () => { cur = -1; fill(); renderList(); };
+$("#resetBtn").onclick = () => { if (confirm("همه‌ی تغییرات این صفحه پاک و از games.js دوباره خوانده شود؟")) { list = JSON.parse(JSON.stringify(games)); cur = -1; save(); fill(); renderList(); out(); } };
+$("#delBtn").onclick = () => { if (cur < 0 || !confirm("این بازی از لیست حذف شود؟")) return; list.splice(cur, 1); cur = -1; save(); fill(); renderList(); out(); };
+$("#f").addEventListener("submit", e => {
+  e.preventDefault(); const id = v("id").value.trim();
+  if (list.some((g, i) => g.id === id && i !== cur)) return alert("این شناسه قبلاً استفاده شده.");
+  const g = { id, title: v("title").value.trim(), shortDesc: v("shortDesc").value.trim(), longDesc: v("longDesc").value.trim(), genre: v("genre").value.trim(),
+    tags: v("tags").value.split(/[,،]/).map(x => x.trim()).filter(Boolean), players: v("players").value,
+    platforms: [v("pDesktop").checked && "desktop", v("pMobile").checked && "mobile"].filter(Boolean), orientation: v("orientation").value,
+    cover: { colors: [v("c1").value, v("c2").value, v("c3").value], image: v("image").value.trim(), banner: v("banner").value.trim() }, accent: v("accent").value,
+    path: `/games/${id}/index.html`, controls: v("controls").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const [k, ...r] = l.split("|"); return { keys: k.trim().split(/\s+/), label: r.join("|").trim() }; }),
+    status: v("status").value, featured: v("featured").checked, addedAt: v("addedAt").value };
+  if (cur >= 0) list[cur] = g; else { list.unshift(g); cur = 0; }
+  save(); renderList(); out();
+});
+$("#dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([$("#out").textContent], { type: "text/javascript" })); a.download = "games.js"; a.click(); };
+$("#cp").onclick = () => navigator.clipboard.writeText($("#out").textContent).then(() => alert("کپی شد"));
+fill(); renderList(); out();
+</script></body></html>

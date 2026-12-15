@@ -45,6 +45,8 @@ export function ownBest() {
 }
 
 async function call(path,body) {
+  // The portal has no leaderboard service; keep times on this browser.
+  if (typeof __PORTAL__ !== 'undefined' && __PORTAL__) return {status:204,data:null}
   const control = new AbortController()
   const timer = setTimeout(()=>control.abort(),15000)
   try {

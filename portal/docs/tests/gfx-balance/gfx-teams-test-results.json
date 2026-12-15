@@ -1,0 +1,114 @@
+{
+  "cases": [
+    {
+      "humans": {
+        "iran": 1,
+        "usa": 0
+      },
+      "bots": [
+        "iran",
+        "iran",
+        "iran",
+        "usa",
+        "usa",
+        "usa",
+        "usa"
+      ],
+      "totals": {
+        "iran": 4,
+        "usa": 4
+      }
+    },
+    {
+      "humans": {
+        "iran": 2,
+        "usa": 0
+      },
+      "bots": [
+        "iran",
+        "iran",
+        "usa",
+        "usa",
+        "usa",
+        "usa"
+      ],
+      "totals": {
+        "iran": 4,
+        "usa": 4
+      }
+    },
+    {
+      "humans": {
+        "iran": 3,
+        "usa": 0
+      },
+      "bots": [
+        "iran",
+        "usa",
+        "usa",
+        "usa",
+        "usa"
+      ],
+      "totals": {
+        "iran": 4,
+        "usa": 4
+      }
+    },
+    {
+      "humans": {
+        "iran": 2,
+        "usa": 2
+      },
+      "bots": [
+        "iran",
+        "iran",
+        "usa",
+        "usa"
+      ],
+      "totals": {
+        "iran": 4,
+        "usa": 4
+      }
+    },
+    {
+      "humans": {
+        "iran": 1,
+        "usa": 0,
+        "israel": 0
+      },
+      "totals": {
+        "iran": 4,
+        "usa": 4,
+        "israel": 4
+      }
+    },
+    {
+      "noBotsUnequalBlocked": true
+    }
+  ],
+  "rounds": [
+    {
+      "before": 229041,
+      "after": 229041,
+      "mae": 0,
+      "encodingOK": true,
+      "toneOK": true,
+      "exposureOK": true,
+      "quality": "balanced",
+      "thermal": false,
+      "phase": "paused"
+    },
+    {
+      "before": 206343,
+      "after": 206343,
+      "mae": 0,
+      "encodingOK": true,
+      "toneOK": true,
+      "exposureOK": true,
+      "quality": "balanced",
+      "thermal": true,
+      "phase": "paused"
+    }
+  ],
+  "errors": []
+}

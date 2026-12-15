@@ -205,7 +205,8 @@ const outputs={
   production:'build',
   test:'test',
   capture:'capture',
-  edge:'edge'
+  edge:'edge',
+  portal:'portal'
 }
 
 export default defineConfig(({command,mode})=>{
@@ -214,6 +215,7 @@ export default defineConfig(({command,mode})=>{
   const target=outputs[mode]
   // The capture build adds a deterministic ?proof clock for replays and tests.
   const capture=target==='capture'
+  const portal=target==='portal'
   const signup=process.env.SIGNUP==='on'
   if(!existsSync('out/pack.bin'))throw Error('Run npm run pack to prepare the scene.')
   if(['rooftops','crossings'].some(name=>!existsSync('out/sound/'+name+'.mp3'))){
@@ -240,9 +242,9 @@ export default defineConfig(({command,mode})=>{
     envDir:false,
     publicDir:false,
     define:{
-      __SCENE_PARTS__:JSON.stringify(parts),__PEOPLE__:JSON.stringify(people),__CAPTURE__:capture,__EDGE__:!capture,
+      __SCENE_PARTS__:JSON.stringify(parts),__PEOPLE__:JSON.stringify(people),__CAPTURE__:capture,__EDGE__:!capture,__PORTAL__:portal,
       // Where the game lives and what it is called, for the race's share card.
-      __SITE__:JSON.stringify({origin:site.origin,title:site.title}),
+      __SITE__:JSON.stringify({origin:portal?'https://barkhat.ggff.net/games/swingverse':site.origin,title:site.title}),
       // Origin allowed to report play counts, e.g. https://example.com. Empty disables it.
       __PLAY_ORIGIN__:JSON.stringify(mode==='edge'?process.env.PLAY_ORIGIN||'':''),
       // Get Updates, the email form in the pause menu and on the results card,
@@ -256,12 +258,14 @@ export default defineConfig(({command,mode})=>{
       assetsInlineLimit:file=>file.includes('/art/people/') ? false : undefined},
     plugins:[{
       name:'share',
-      transformIndexHtml:html=>html.replace(/<title>[^<]*<\/title>/,
+      transformIndexHtml:html=>portal ? html.replace(/<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>\s*/g,'') : html.replace(/<title>[^<]*<\/title>/,
         `<title>${escape(site.title)}</title>\n${head(version)}`),
       async writeBundle({dir:out}){
         writeFileSync(out+'/share.jpg',card)
-        writeFileSync(out+'/index.html',bootstrap(readFileSync(out+'/index.html','utf8'),version))
-        await icons(out)
+        if(!portal){
+          writeFileSync(out+'/index.html',bootstrap(readFileSync(out+'/index.html','utf8'),version))
+          await icons(out)
+        }
       }
     },{
       // The island map's tiles, made by tools/island from open city data.

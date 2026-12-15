@@ -1,0 +1,10 @@
+'use strict';
+const PREFIX='origami-offline-'+encodeURIComponent(self.registration.scope)+'-';
+const CACHE=PREFIX+'2f1010f52546a5';
+self.addEventListener('install',event=>{event.waitUntil((async()=>{const response=await fetch('./offline-manifest.json',{cache:'no-store'});if(!response.ok)throw Error('Offline manifest unavailable');const manifest=await response.json(),cache=await caches.open(CACHE);for(let i=0;i<manifest.files.length;i+=12)await cache.addAll(manifest.files.slice(i,i+12).map(name=>new Request(new URL(name,self.registration.scope),{cache:'reload'})));await cache.put(new URL('offline-manifest.json',self.registration.scope),new Response(JSON.stringify(manifest),{headers:{'Content-Type':'application/json'}}));await cache.put(new URL('__offline_complete__',self.registration.scope),new Response('2f1010f52546a5'));await self.skipWaiting();})());});
+self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith(PREFIX)&&name!==CACHE)await caches.delete(name);await self.clients.claim();for(const client of await self.clients.matchAll())client.postMessage({type:'offline-ready',build:'2f1010f52546a5'});})());});
+self.addEventListener('fetch',event=>{const request=event.request,url=new URL(request.url);if(request.method!=='GET'||url.origin!==self.location.origin||url.pathname==='/healthz'||/\/room(?:\/|$)/.test(url.pathname))return;
+ if(request.mode==='navigate'){event.respondWith(fetch(request).catch(async()=>{const cache=await caches.open(CACHE);return(await cache.match('index.html',{ignoreSearch:true}))||Response.error();}));return;}
+ if(url.searchParams.has('v')&&/\.(?:js|css)$/.test(url.pathname)){event.respondWith(fetch(request,{cache:'no-cache'}).catch(async()=>{const cache=await caches.open(CACHE);return(await cache.match(request,{ignoreSearch:true}))||Response.error();}));return;}
+ event.respondWith((async()=>{const cache=await caches.open(CACHE),hit=await cache.match(request,{ignoreSearch:true});return hit||fetch(request);})());
+});

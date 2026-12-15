@@ -1,0 +1,13 @@
+/* Compact readable UI; original objective HUD restored. */
+html body,html body *:not(canvas){font-family:'Vazirmatn',Tahoma,Arial,sans-serif!important;letter-spacing:normal!important;}
+html body #hud-tactical-stack,html body.compact-hud #hud-tactical-stack,html body.touch-device #hud-tactical-stack{width:190px;max-width:34vw;}
+html body #hud-tactical-stack #field-command-panel{font-size:12px!important;line-height:1.65!important;padding:7px!important;color:#edf4f8!important;background:#0b202cf5!important;text-shadow:none!important;}
+html body #hud-tactical-stack #field-command-panel>div{font-size:12px!important;line-height:1.65!important;font-weight:500!important;}
+html body #hud-tactical-stack #field-network{font-size:11px!important;line-height:1.65!important;color:#b9e6fa!important;min-height:3.3em!important;max-height:3.3em!important;overflow:hidden;}
+html body #hud-zones:not(.hidden){display:flex!important;gap:6px;justify-content:center;}
+html body #hud-zones>div{font-size:12px!important;line-height:1.5;padding:3px 8px;border-width:2px;border-radius:5px;}
+html body #hud-zones>div>span:last-child{font-size:11px!important;}
+html body #capture-progress-wrap:not(.hidden){display:block!important;min-width:224px!important;width:250px;max-width:84vw;padding:6px 10px!important;border-width:1px!important;background:#0b202cf5!important;}
+html body #capture-progress-wrap.hidden,html body #hud-zones.hidden{display:none!important;}
+html body #capture-progress-label{font-size:12px!important;line-height:1.6!important;}
+@media(max-width:600px){html body #hud-tactical-stack,html body.compact-hud #hud-tactical-stack,html body.touch-device #hud-tactical-stack{width:174px;max-width:38vw;}html body #hud-zones>div>span:last-child{display:none;}html body #hud-zones>div{min-width:34px;justify-content:center;}}

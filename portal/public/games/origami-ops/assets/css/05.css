@@ -1,0 +1,78 @@
+/* Classic two-thumb / four-finger HUD. Opaque surfaces; the view stays clear between controls. */
+body.touch-device {overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.touch-playing #touch-controls{z-index:38;isolation:isolate}
+#touch-look{inset:0 0 0 34%;z-index:0}
+#touch-actions{display:contents!important;transform:none!important;opacity:1!important}
+#touch-controls [data-mobile-control]{position:fixed;box-sizing:border-box;pointer-events:auto;touch-action:none;left:clamp(calc(40px + env(safe-area-inset-left)),var(--mx),calc(100vw - 40px - env(safe-area-inset-right)));top:clamp(calc(44px + env(safe-area-inset-top)),var(--my),calc(100vh - 40px - env(safe-area-inset-bottom)));width:var(--size,54px);height:var(--size,54px);min-width:0!important;min-height:0!important;padding:4px!important;transform:translate(-50%,-50%) scale(var(--touch-scale,1));transform-origin:center!important;opacity:var(--touch-alpha,.85);border-radius:50%!important;background:#182a33!important;background-image:none!important;border:2px solid #9cacac!important;box-shadow:0 2px 8px #0006,inset 0 0 0 3px #263e48!important;color:#f4f0e3!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;z-index:2;font:700 10px Tahoma,sans-serif!important;transition:background-color .1s,border-color .1s}
+#touch-controls [data-mobile-control]::after{display:none!important}
+#touch-controls svg{width:25px;height:25px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#touch-controls small{font:700 9px Tahoma,sans-serif;line-height:12px;pointer-events:none}
+#touch-controls [data-icon]{pointer-events:none}
+#touch-controls [data-mobile-control].pressed,#touch-controls [data-mobile-control].aim-active,#touch-controls [data-mobile-control].sprint-active{background:#435c61!important;border-color:#ffe2a6!important;color:#fff3cf!important}
+#touch-controls #touch-stick{--size:116px;--mx:max(76px,13vw);--my:73vh;padding:0!important;border:2px solid #9cacac!important;background:#172b33!important;box-shadow:inset 0 0 0 13px #20363f,inset 0 0 0 15px #546771,0 3px 12px #0005!important}
+#touch-knob{left:calc(50% - 23px);top:calc(50% - 23px);width:46px;height:46px;background:#d8d2b9;border:3px solid #fff0cb;box-shadow:0 3px 7px #0006;pointer-events:none}
+#touch-stick span{bottom:7px;color:#e3e7da;font-size:9px}
+#touch-stick i{position:absolute;top:7px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid #d3c29c;pointer-events:none}
+#touch-fire-left{--mx:23vw;--my:38vh;--size:53px}
+#touch-controls #touch-fire{--mx:85vw;--my:63vh;--size:76px;background:#45372a!important;border-color:#e1c18b!important;box-shadow:inset 0 0 0 4px #64503b,0 3px 10px #0006!important;font-size:12px!important}
+#touch-controls #touch-fire svg{width:34px;height:34px}
+#touch-aim{--mx:88vw;--my:39vh;--size:57px}
+#touch-jump{--mx:94vw;--my:77vh;--size:54px}
+#touch-crouch{--mx:85vw;--my:87vh;--size:54px}
+#touch-reload{--mx:74vw;--my:85vh;--size:51px}
+#touch-sprint{--mx:max(76px,13vw);--my:46vh;--size:47px}
+#touch-grenade{--mx:70vw;--my:62vh;--size:49px}
+#touch-swap{--mx:64vw;--my:85vh;--size:47px}
+#touch-top{z-index:4;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));gap:5px}
+#touch-controls #touch-top button{min-height:35px;min-width:35px;padding:6px 8px;background:#162a33!important;border:1px solid #a5b6b8!important;border-radius:7px!important;box-shadow:none!important;font-size:10px;color:#eee8d6}
+#touch-top button::after{display:none!important}
+#touch-weapon-dock{position:fixed;display:flex;direction:ltr;left:45%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);gap:4px;pointer-events:auto;z-index:3;width:240px;max-width:38vw}
+#touch-controls #touch-weapon-dock button{background:#172a33!important;border:1px solid #778d93!important;border-radius:6px!important;color:#f2ead7!important;box-shadow:none!important;padding:4px!important;min-width:0;min-height:47px;flex:1;display:grid;align-content:center;justify-items:center;gap:1px;font:700 9px Tahoma,sans-serif}
+#touch-weapon-dock button::after{display:none!important}
+#touch-controls #touch-weapon-dock #touch-current-weapon{border-color:#e0c18c!important;flex:1.3}
+#touch-controls #touch-weapon-dock #touch-arsenal-open{flex:0 0 25px;font-size:23px}
+#touch-weapon-dock svg{width:26px;height:12px}
+#touch-weapon-dock b{font:700 10px monospace;color:#ffe3ab;direction:ltr}
+#touch-vitals{position:fixed;left:45%;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 53px);transform:translateX(-50%);display:flex;align-items:center;direction:ltr;gap:5px;max-width:38vw;width:235px;font:700 10px monospace;color:#fff0cd;text-shadow:0 1px 2px #000;z-index:3;pointer-events:none}
+#touch-vitals>div{height:5px;flex:1;background:#172a33;border:1px solid #c7cbbb}
+#touch-vitals i{display:block;width:100%;height:100%;background:#f4e6bf;transition:width .15s}
+#touch-vitals [data-mobile-reload]{font:9px Tahoma,sans-serif;color:#ffe1a1}
+#touch-tools,#touch-arsenal{position:fixed;z-index:6;left:50%;right:auto;bottom:max(82px,16vh);transform:translateX(-50%);box-sizing:border-box;max-height:65vh;overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;touch-action:pan-y;width:min(540px,86vw);max-width:none;padding:10px;background:#10232d!important;border:2px solid #a6b2ac;border-radius:12px;box-shadow:0 8px 30px #0008}
+#touch-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#touch-tools[hidden],#touch-arsenal[hidden]{display:none!important}
+#touch-controls #touch-tools button,#touch-controls #touch-arsenal button{min-height:43px;background:#243c47!important;border:1px solid #8da4a9!important;border-radius:6px!important;color:#f7eddb!important;font-size:10px;box-shadow:none!important;padding:7px!important}
+#touch-tools button::after,#touch-arsenal button::after{display:none!important}
+#touch-arsenal header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#fff0cc;font:700 13px Tahoma,sans-serif}
+#touch-arsenal [data-mobile-weapons]{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#touch-arsenal [aria-pressed=true]{outline:2px solid #f2cf90}
+#touch-flight-hint{position:fixed;top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px);left:50%;transform:translateX(-50%);font-size:10px;max-width:45vw;white-space:normal;text-align:center;z-index:3;background:#172a33;color:#f7e9cd;border-radius:5px;padding:3px 6px;pointer-events:none}
+#touch-flight-hint:empty{display:none}
+body.touch-device #hud>.absolute.bottom-4.left-4,body.touch-device #hud>.absolute.bottom-4.right-4{display:none!important}
+body.touch-device #team-order-toggle{top:48px!important;right:12px!important;padding:5px!important;font-size:10px!important}
+body.touch-device #team-order-panel{max-height:65vh;overflow:auto;top:85px!important;right:12px!important}
+body.touch-device #team-order-banner{max-width:60vw;left:50%;top:62px!important;transform:translateX(-50%);font-size:11px}
+body.touch-device #radio-subtitle{bottom:92px!important;max-width:45vw!important;font-size:11px!important}
+body.touch-device #touch-rotate{top:58px;background:#192e38;color:#f8d29a;border-radius:5px;pointer-events:none}
+body.layout-edit #touch-weapon-dock,body.layout-edit #touch-vitals{opacity:.35}
+body.layout-edit #touch-controls [data-layout-key]{outline:2px dashed #ffe1a1;outline-offset:4px;opacity:1}
+@media(orientation:portrait){#touch-controls #touch-stick{--mx:22vw;--my:75vh}#touch-sprint{--mx:22vw;--my:58vh}#touch-fire-left{--mx:18vw;--my:41vh}#touch-aim{--mx:85vw;--my:44vh}#touch-fire{--mx:83vw;--my:61vh}#touch-jump{--mx:91vw;--my:75vh}#touch-crouch{--mx:81vw;--my:85vh}#touch-reload{--mx:62vw;--my:82vh}#touch-swap{--mx:53vw;--my:72vh}#touch-grenade{--mx:64vw;--my:55vh}#touch-weapon-dock{left:50%;width:255px;max-width:80vw}#touch-vitals{left:50%;width:250px;max-width:78vw}#touch-tools{grid-template-columns:repeat(3,1fr)}#touch-flight-hint{max-width:80vw}body.touch-device #radio-subtitle{max-width:80vw!important}#touch-controls #touch-top button{min-width:32px;font-size:9px}}
+@media(max-height:350px) and (orientation:landscape){#touch-controls [data-mobile-control]{--size:45px}#touch-controls #touch-fire{--size:62px}#touch-controls #touch-stick{--size:100px}#touch-weapon-dock{bottom:5px}#touch-vitals{bottom:57px}}
+
+ #faction-cards [data-faction="usa"] span{color:#e6b6ff!important} #faction-cards [data-faction="israel"] span{color:#f2c677!important}[data-faction="usa"]{--faction-mark:#dda5f4}[data-faction="israel"]{--faction-mark:#e6b86c}
+
+body.touch-device .scout-altitude{display:none!important}
+@media(orientation:portrait){
+body.touch-device #hud>div:first-child{left:110px!important;top:51px!important;transform:none!important;translate:none!important;width:calc(100vw - 122px)!important;gap:4px!important}
+body.touch-device #hud>div:first-child>.origami-card{width:100%;padding:5px 6px!important;gap:6px!important;justify-content:center;box-sizing:border-box}
+body.touch-device #hud>div:first-child>.origami-card>div{gap:4px!important;padding:1px 3px!important}
+body.touch-device #hud>div:first-child .text-xs{font-size:9px!important}
+body.touch-device #hud>div:first-child .text-xl{font-size:15px!important}
+body.touch-device #hud-mode-label{display:none!important}
+body.touch-device #hud-timer{font-size:12px!important}
+body.touch-device #hud>.absolute.top-3.right-3{top:94px!important}
+body.touch-device #touch-rotate{top:130px!important;font-size:10px}
+body.touch-device #hud-zones{gap:3px!important;flex-wrap:wrap;justify-content:center}
+body.touch-device #hud-zones>div{padding:2px 4px!important}
+body.touch-device #hud-zones>div>span:last-child{display:none}
+body.touch-device #team-order-toggle{top:160px!important}
+}

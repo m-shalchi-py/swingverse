@@ -1,0 +1,17 @@
+/* فونت وزیرمتن از داخل خود پروژه بارگذاری می‌شود (بدون Google Fonts تا در ایران هم بدون مشکل باز شود) */
+@font-face{font-family:"Vazirmatn";src:url("../fonts/vazirmatn.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* توکن‌های طراحی: برای تغییر ظاهر کل سایت فقط همین فایل را ویرایش کن. */
+:root {
+  --bg: #0F1117; --surface: #161922; --raised: #1E222D; --border: #272C3A;
+  --text: #EEF0F6; --muted: #9AA2B5; --accent: #6D7CFF; --accent-ink: #fff;
+  --r-card: 24px; --r-btn: 12px; --r-hero: 28px;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px;
+  --shadow: 0 12px 32px -14px rgba(0, 0, 0, .55);
+  --ease: cubic-bezier(.22, 1, .36, 1); --t-fast: 200ms; --t: 350ms; --t-slow: 500ms;
+  --font: "Vazirmatn", system-ui, "Segoe UI", Tahoma, sans-serif;
+}
+[data-theme="light"] {
+  --bg: #F6F7FB; --surface: #fff; --raised: #EEF0F6; --border: #E1E4EE;
+  --text: #151824; --muted: #5F6780; --shadow: 0 12px 32px -16px rgba(30, 40, 80, .25);
+}

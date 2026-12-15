@@ -1,0 +1,34 @@
+{
+  "result": [
+    {
+      "requested": "iran",
+      "state": "iran",
+      "selected": 1,
+      "pressed": "true",
+      "border": "rgb(52, 211, 153)",
+      "tag": true
+    },
+    {
+      "requested": "usa",
+      "state": "usa",
+      "selected": 1,
+      "pressed": "true",
+      "border": "rgb(251, 191, 36)",
+      "tag": true
+    },
+    {
+      "requested": "iran",
+      "state": "iran",
+      "selected": 1,
+      "pressed": "true",
+      "border": "rgb(52, 211, 153)",
+      "tag": true
+    },
+    {
+      "ffa": true,
+      "selected": 0,
+      "disabled": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<script src="assets/js/01.js?v=d0ae5912f738"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>نبرد کاغذی ۲۰۲۶ | Origami Ops — شوتر اول شخص آنلاین</title>
+<link rel="stylesheet" href="assets/css/01.css?v=78aea5a485d9">
+<script src="assets/js/02.js?v=daab2350e866"></script>
+<script src="assets/js/03.js?v=2a9dd96e2812"></script>
+  <script src="assets/js/04.js?v=12a10ebf05a2"></script>
+  <link rel="stylesheet" href="assets/css/02.css?v=0ad7be5a33a4">
+<link rel="stylesheet" href="assets/css/03.css?v=da49dd215a23">
+<link rel="stylesheet" href="assets/css/04.css?v=18bf88de4918">
+<link rel="stylesheet" href="assets/css/05.css?v=a9f899f71c63" id="classic-mobile-hud">
+<link rel="stylesheet" href="assets/css/06.css?v=23e91695dbca" id="end-screen-responsive-fix"><link rel="stylesheet" href="assets/css/07.css?v=4516245cf55d">
+<link rel="stylesheet" href="assets/css/08.css?v=6a897156e753" id="readable-typography-v2">
+<link rel="stylesheet" href="assets/css/09.css?v=24688ec62711" id="combat-feedback-v1"><link id="readable-ui-v6" rel="stylesheet" href="assets/css/10.css?v=4b6fc7499a32">
+<link rel="stylesheet" href="assets/css/11.css?v=1ccc046ae8a6">
+<script id="round-update-bootstrap">(()=>{if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller)return;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;try{if(typeof GameState!=='undefined'&&['playing','dead','paused'].includes(GameState.phase))return;}catch(_){}reloaded=true;location.reload();});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});})();</script>
+
+<style id="faction-selection-feedback">
+#faction-cards .faction-card{position:relative;border:2px solid #64748b!important;background:#101d30!important;transition:background .15s,border-color .15s,box-shadow .15s,transform .15s;}
+#faction-cards .faction-card[data-faction="iran"]{--selection-color:#34d399;--selection-bg:#073b30;}
+#faction-cards .faction-card[data-faction="usa"]{--selection-color:#fbbf24;--selection-bg:#433213;}
+#faction-cards .faction-card[data-faction="israel"]{--selection-color:#38bdf8;--selection-bg:#12354b;}
+#faction-cards .faction-card:not(:disabled):hover{border-color:var(--selection-color)!important;background:var(--selection-bg)!important;transform:translateY(-2px);}
+#faction-cards .faction-card:focus-visible{outline:3px solid white;outline-offset:4px;}
+#faction-cards .faction-card[data-selected="true"]{border:3px solid var(--selection-color)!important;background:var(--selection-bg)!important;box-shadow:0 0 0 2px #ffffff25,0 0 22px color-mix(in srgb,var(--selection-color) 35%,transparent)!important;}
+#faction-cards .faction-card[data-selected="true"]>div:first-child{font-weight:900;}
+.faction-selected-tag{display:block;margin-top:8px;font-size:12px;font-weight:900;color:var(--selection-color);}
+.faction-selected-tag[hidden]{display:none;}
+#faction-cards .faction-card:disabled{box-shadow:none!important;transform:none;cursor:not-allowed;}
+@media(prefers-reduced-motion:reduce){#faction-cards .faction-card{transition:none;}}
+</style>
+</head>
+<body class="compact-hud">
+  <div id="boot-error-banner" role="alert"></div>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    <div id="grade-layer" aria-hidden="true">
+      <div class="grade-vignette"></div>
+      <div class="grade-critical"></div>
+      <div id="water-haze"></div>
+      <div id="heat-haze"></div>
+      <div id="fx-flash"></div>
+      <div id="kill-flash"></div>
+    </div>
+    <div id="thermal-overlay" class="fixed inset-0 z-20 flex flex-col justify-between p-5">
+      <div class="flex justify-between items-start">
+        <div class="border-r-2 border-t-2 border-amber-400/80 pr-3 pt-1 text-amber-300 text-xs font-tech tracking-widest">
+          <div>FLIR-OPTICS // WHITE-HOT</div>
+          <div class="text-orange-400">GAIN: AUTO | POLARITY: HOT-WHITE</div>
+        </div>
+        <div class="border-l-2 border-t-2 border-amber-400/80 pl-3 pt-1 text-left text-xs text-amber-200">
+          <div class="font-bold">دوربین حرارتی فعال [T]</div>
+          <div class="font-tech text-[11px] text-amber-400/90">RANGEFINDER: <span id="flir-range">42.5M</span></div>
+        </div>
+      </div>
+      <div class="fixed left-5 top-1/2 -translate-y-1/2 flex items-center gap-2">
+        <div class="w-3 h-44 rounded-sm border border-amber-300/60 thermal-scale shadow-lg"></div>
+        <div class="flex flex-col justify-between h-44 font-tech text-[10px] text-amber-200">
+          <span>HOT</span>
+          <span>HIGH</span>
+          <span>WARM</span>
+          <span>COLD</span>
+        </div>
+      </div>
+      <div class="flex justify-between items-end opacity-75">
+        <div class="w-10 h-10 border-r-2 border-b-2 border-amber-400/70"></div>
+        <div class="font-tech text-[11px] text-amber-300/90 tracking-widest">THERMAL SENSOR LOCKED // PAPER-HEAT SIGNATURE</div>
+        <div class="w-10 h-10 border-l-2 border-b-2 border-amber-400/70"></div>
+      </div>
+    </div>
+    <div id="fpv-overlay" class="fixed inset-0 z-25 flex flex-col justify-between p-6">
+      <div class="fpv-noise fixed inset-0 pointer-events-none"></div>
+      <div class="relative z-10 flex justify-between items-start">
+        <div class="bg-black/60 border border-cyan-400/60 px-3 py-2 text-cyan-300">
+          <div class="flex items-center gap-2 text-sm font-bold">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+            <span>پهپاد انتحاری موشک کاغذی FPV-26</span>
+          </div>
+          <div class="font-tech text-xs text-cyan-200/90 mt-1 flex gap-4">
+            <span>SIG: <b id="fpv-sig">99%</b></span>
+            <span>BAT: <b id="fpv-bat">100%</b></span>
+            <span>WARHEAD: <b class="text-red-400">ARMED</b></span>
+          </div>
+        </div>
+        <div class="bg-black/60 border border-amber-400/60 px-3 py-2 text-left font-tech text-xs text-amber-300">
+          <div>ALT: <span id="fpv-alt" class="text-white text-sm">18.4</span> M</div>
+          <div>SPD: <span id="fpv-spd" class="text-white text-sm">142</span> KM/H</div>
+          <div class="text-[11px] text-cyan-300 mt-0.5">[T] حرارتی | [SPACE] توربو</div>
+        </div>
+      </div>
+      <div class="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+        <svg id="fpv-horizon-svg" width="260" height="260" viewBox="0 0 260 260" class="opacity-85">
+          <g id="fpv-horizon-group" transform="rotate(0 130 130)">
+            <line x1="35" y1="130" x2="95" y2="130" stroke="#22d3ee" stroke-width="2" />
+            <line x1="165" y1="130" x2="225" y2="130" stroke="#22d3ee" stroke-width="2" />
+            <line x1="95" y1="130" x2="95" y2="140" stroke="#22d3ee" stroke-width="2" />
+            <line x1="165" y1="130" x2="165" y2="140" stroke="#22d3ee" stroke-width="2" />
+            <line x1="80" y1="95" x2="105" y2="95" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="4 3" />
+            <line x1="155" y1="95" x2="180" y2="95" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="4 3" />
+            <line x1="80" y1="165" x2="105" y2="165" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="4 3" />
+            <line x1="155" y1="165" x2="180" y2="165" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="4 3" />
+          </g>
+          <circle cx="130" cy="130" r="5" fill="none" stroke="#ef4444" stroke-width="2" />
+          <line x1="130" y1="114" x2="130" y2="122" stroke="#ef4444" stroke-width="1.8" />
+          <line x1="130" y1="138" x2="130" y2="146" stroke="#ef4444" stroke-width="1.8" />
+          <line x1="114" y1="130" x2="122" y2="130" stroke="#ef4444" stroke-width="1.8" />
+          <line x1="138" y1="130" x2="146" y2="130" stroke="#ef4444" stroke-width="1.8" />
+        </svg>
+        <div id="fpv-lock-badge" class="hidden absolute -bottom-7 left-1/2 -translate-x-1/2 bg-red-600/90 text-white text-xs font-bold px-2.5 py-0.5 rounded whitespace-nowrap animate-pulse">
+          قفل هدف! آماده انفجار
+        </div>
+      </div>
+      <div class="relative z-10 flex justify-between items-end">
+        <div class="bg-black/60 border border-cyan-500/40 px-3 py-1.5 text-xs text-slate-200">
+          کنترل با ماوس • <span class="text-amber-300 font-bold">W / Space</span> توربو (نگه‌داشتن در جمر = ECCM) • <span class="text-red-400 font-bold">کلیک چپ یا E</span> انفجار فوری • <span class="text-fuchsia-300 font-bold">F</span> گنبد ضد-FPV
+        </div>
+        <div class="w-48 bg-black/65 border border-cyan-400/50 p-2">
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="text-cyan-300">انرژی پرواز FPV</span>
+            <span id="fpv-fuel-pct" class="font-tech text-amber-300">100%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 overflow-hidden">
+            <div id="fpv-fuel-bar" class="h-full bg-gradient-to-l from-amber-400 to-cyan-400 w-full transition-all duration-75"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="agm-overlay" class="fixed inset-0 z-[35] overflow-hidden">
+      <div class="agm-tint absolute inset-0"></div>
+      <div class="agm-noise absolute inset-0"></div>
+      <div class="agm-scan"></div>
+      <div class="absolute inset-4 border border-emerald-400/25 pointer-events-none"></div>
+      <div class="absolute top-4 left-4 w-12 h-12 border-t-2 border-l-2 border-emerald-400"></div>
+      <div class="absolute top-4 right-4 w-12 h-12 border-t-2 border-r-2 border-emerald-400"></div>
+      <div class="absolute bottom-4 left-4 w-12 h-12 border-b-2 border-l-2 border-emerald-400"></div>
+      <div class="absolute bottom-4 right-4 w-12 h-12 border-b-2 border-r-2 border-emerald-400"></div>
+      <div class="absolute top-8 right-8 text-right font-tech">
+        <div class="flex items-center gap-2 justify-end text-emerald-300 text-sm font-bold tracking-widest">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 agm-blink"></span>
+          PREDATOR UAV // MQ-PAPER 2026
+        </div>
+        <div class="mt-1 bg-black/55 border border-emerald-400/50 px-3 py-2">
+          <div class="text-[11px] text-emerald-200">AGM-114 HELLFIRE «پیک کاغذی»</div>
+          <div class="text-[10px] text-emerald-400/80">TOP-DOWN THERMAL FEED • WHITE-HOT</div>
+          <div class="text-[10px] text-amber-300 mt-0.5">WARHEAD: HIGH-EXPLOSIVE PAPER CORE</div>
+        </div>
+      </div>
+      <div class="absolute top-8 left-8 font-tech bg-black/55 border border-emerald-400/50 px-3 py-2 text-emerald-300">
+        <div class="text-[11px] tracking-widest text-emerald-400/80">STRIKE TELEMETRY</div>
+        <div class="flex items-baseline justify-between gap-6 mt-1">
+          <span class="text-[11px]">ALT</span>
+          <span class="text-lg text-white font-bold"><span id="agm-alt">0</span><span class="text-[10px] text-emerald-400"> M</span></span>
+        </div>
+        <div class="flex items-baseline justify-between gap-6">
+          <span class="text-[11px]">SPD</span>
+          <span class="text-lg text-white font-bold"><span id="agm-spd">0</span><span class="text-[10px] text-emerald-400"> KM/H</span></span>
+        </div>
+        <div class="flex items-baseline justify-between gap-6">
+          <span class="text-[11px]">RNG</span>
+          <span class="text-sm text-white font-bold"><span id="agm-range">--</span></span>
+        </div>
+        <div class="flex items-baseline justify-between gap-6">
+          <span class="text-[11px]">CLOSURE</span>
+          <span class="text-sm text-amber-300 font-bold"><span id="agm-closure">--</span></span>
+        </div>
+        <div class="mt-1.5 w-40">
+          <div class="flex justify-between text-[10px] mb-1">
+            <span id="agm-fuel-label">UAV LOITER</span>
+            <span id="agm-fuel-pct" class="text-amber-300">100%</span>
+          </div>
+          <div class="w-full h-1.5 bg-emerald-950">
+            <div id="agm-fuel-bar" class="h-full bg-gradient-to-l from-amber-400 to-emerald-400 w-full"></div>
+          </div>
+        </div>
+        <div id="agm-boost-state" class="mt-1.5 text-[10px] text-emerald-400">ARMED // کلیک چپ برای شلیک موشک</div>
+      </div>
+      <div id="agm-crosshair">
+        <div class="ring"></div>
+        <div class="cross-v"></div>
+        <div class="cross-h"></div>
+        <div class="dot"></div>
+        <div class="lock-corner" style="top:6px; left:6px; border-width:2px 0 0 2px;"></div>
+        <div class="lock-corner" style="top:6px; right:6px; border-width:2px 2px 0 0;"></div>
+        <div class="lock-corner" style="bottom:6px; left:6px; border-width:0 0 2px 2px;"></div>
+        <div class="lock-corner" style="bottom:6px; right:6px; border-width:0 2px 2px 0;"></div>
+      </div>
+      <div id="agm-lock-label" class="absolute font-tech text-[10px] text-amber-300 whitespace-nowrap" style="left:50%; top:calc(50% + 76px); transform:translateX(-50%);">UAV TARGETING</div>
+      <div id="agm-fire-prompt">کلیک چپ: شلیک موشک AGM از پهپاد</div>
+      <div class="feed-transition" id="agm-camera-mode">PREDATOR UAV / READY TO FIRE</div>
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+        <div id="agm-controls-hint" class="bg-black/65 border border-emerald-400/60 px-5 py-2 flex items-center gap-4 text-[11px] text-emerald-100 whitespace-nowrap">
+          <span><b class="text-emerald-300">ماوس</b> هدف‌گیری دوربین پهپاد</span>
+          <span class="text-emerald-400/50">|</span>
+          <span><b class="text-amber-300">کلیک چپ</b> شلیک موشک AGM</span>
+          <span class="text-emerald-400/50">|</span>
+          <span><b class="text-cyan-300">بعد از شلیک: کلیک چپ / SPACE</b> بوستر</span>
+        </div>
+        <div class="w-64 bg-black/60 border border-emerald-400/35 px-3 py-1.5 text-center">
+          <div class="text-[10px] text-emerald-300">آنلاین به پهپاد • تا اصابت هدایت کنید</div>
+          <div class="w-full h-1 bg-emerald-950 mt-1 overflow-hidden">
+            <div class="h-full bg-emerald-400" style="width:100%" id="agm-link-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="sniper-scope-overlay" class="fixed inset-0 z-25 flex items-center justify-center">
+      <div class="relative w-[68vmin] h-[68vmin] rounded-full border-2 border-cyan-300/60 shadow-[0_0_0_9999px_rgba(4,7,14,0.92)] flex items-center justify-center">
+        <div class="absolute inset-x-0 h-[1px] bg-cyan-300/65"></div>
+        <div class="absolute inset-y-0 w-[1px] bg-cyan-300/65"></div>
+        <div class="w-3 h-3 rounded-full border border-red-500 bg-red-500/40"></div>
+        <div class="absolute top-6 font-tech text-[11px] text-cyan-300 tracking-widest">ORIGAMI-SNIPER 6X // FLIR READY</div>
+        <div class="absolute bottom-6 font-tech text-[11px] text-amber-300">ZERO: 100M | WIND: PAPER-BREEZE</div>
+      </div>
+    </div>
+    <div id="damage-vignette" class="fixed inset-0 z-20"></div>
+    <div id="damage-arc" class="fixed left-1/2 top-1/2 w-52 h-52 -ml-26 -mt-26 pointer-events-none z-25 opacity-0 transition-opacity duration-200">
+      <div class="w-20 h-3 mx-auto bg-gradient-to-b from-red-500 to-transparent rounded-full blur-[1px]"></div>
+    </div>
+    <div id="crosshair" class="hidden">
+      <div id="ch-top" class="ch-line w-[2px] h-2.5 left-[-1px] top-[-15px]"></div>
+      <div id="ch-bottom" class="ch-line w-[2px] h-2.5 left-[-1px] top-[5px]"></div>
+      <div id="ch-left" class="ch-line h-[2px] w-2.5 top-[-1px] left-[-15px]"></div>
+      <div id="ch-right" class="ch-line h-[2px] w-2.5 top-[-1px] left-[5px]"></div>
+      <div class="w-1 h-1 rounded-full bg-amber-300 absolute left-[-2px] top-[-2px]"></div>
+    </div>
+    <svg id="hitmarker" viewBox="0 0 32 32">
+      <line x1="4" y1="4" x2="12" y2="12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="28" y1="4" x2="20" y2="12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="4" y1="28" x2="12" y2="20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="28" y1="28" x2="20" y2="20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <div id="hud" class="hidden fixed inset-0 z-30 pointer-events-none">
+      <div class="absolute top-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5">
+        <div id="mission-context" class="text-[10px] text-slate-100 bg-slate-950/75 px-3 py-0.5">پایگاه کویری / متعادل</div>
+        <div class="origami-card px-4 py-1.5 flex items-center gap-4 border-t-2 border-amber-400/70">
+          <div id="team-score-ally" class="flex items-center gap-2">
+            <span id="hud-ally-dot" class="w-3 h-3 rounded-xs bg-emerald-400"></span>
+            <span id="hud-ally-name" class="text-xs font-bold text-slate-200">ایران</span>
+            <span id="hud-ally-score" class="font-tech text-xl font-bold text-emerald-400">0</span>
+          </div>
+          <div class="px-3 py-0.5 bg-slate-900/80 border border-white/10 text-center">
+            <div id="hud-timer" class="font-tech text-sm font-bold text-amber-300">05:00</div>
+            <div id="hud-mode-label" class="text-[10px] text-slate-400">تسلط تاکتیکی</div>
+          </div>
+          <div id="team-score-enemy" class="flex items-center gap-2">
+            <span id="hud-enemy-score" class="font-tech text-xl font-bold text-rose-400">0</span>
+            <span id="hud-enemy-name" class="text-xs font-bold text-slate-200">ائتلاف غرب</span>
+            <span id="hud-enemy-dot" class="w-3 h-3 rounded-xs bg-rose-500"></span>
+          </div>
+          <div id="hud-third-wrap" class="hidden flex items-center gap-2 border-r border-white/15 pr-3">
+            <span id="hud-third-score" class="font-tech text-xl font-bold text-sky-400">0</span>
+            <span id="hud-third-name" class="text-xs font-bold text-slate-200">اسرائیل</span>
+          </div>
+        </div>
+        <div id="ffa-score-panel" hidden class="origami-card px-3 py-1.5 text-xs" style="max-width:340px;text-align:center">
+          <span>حذف شما: <b id="ffa-my-kills" style="color:#67e8f9">0</b> / 30</span>
+          <span style="margin:0 10px">رتبه: <b id="ffa-my-rank">۱</b></span>
+          <div id="ffa-leader" style="font-size:10px;color:#cbd5e1;margin-top:3px"></div>
+        </div>
+        <div id="hud-zones" class="flex items-center gap-2">
+          <div id="zone-badge-A" class="px-2.5 py-0.5 bg-slate-900/80 border border-slate-500/60 text-xs font-bold flex items-center gap-1.5">
+            <span class="font-tech text-amber-300">A</span><span class="text-[11px] text-slate-300">رادار کاغذی</span>
+          </div>
+          <div id="zone-badge-B" class="px-2.5 py-0.5 bg-slate-900/80 border border-slate-500/60 text-xs font-bold flex items-center gap-1.5">
+            <span class="font-tech text-amber-300">B</span><span class="text-[11px] text-slate-300">پل مرکزی</span>
+          </div>
+          <div id="zone-badge-C" class="px-2.5 py-0.5 bg-slate-900/80 border border-slate-500/60 text-xs font-bold flex items-center gap-1.5">
+            <span class="font-tech text-amber-300">C</span><span class="text-[11px] text-slate-300">آشیانه تانک</span>
+          </div>
+        </div>
+        <div id="capture-progress-wrap" class="hidden w-56 bg-slate-950/85 border border-amber-400/60 px-3 py-1.5 text-center">
+          <div id="capture-progress-label" class="text-[11px] font-bold text-amber-300 mb-1">در حال تصرف نقطه B...</div>
+          <div class="w-full h-2 bg-slate-800 overflow-hidden">
+            <div id="capture-progress-bar" class="h-full bg-amber-400 w-0 transition-all duration-100"></div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute top-3 left-3 flex flex-col gap-2">
+        <div class="origami-card p-1.5 relative">
+          <canvas id="minimap-canvas" width="154" height="154" class="block rounded-xs bg-slate-950/90"></canvas>
+          <div class="absolute top-2.5 right-2.5 font-tech text-[10px] text-cyan-300/85 bg-black/60 px-1">RADAR</div>
+          <div id="uav-active-pill" class="hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-cyan-500/90 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-xs whitespace-nowrap">
+            دیدبان فعال
+          </div>
+        </div>
+        <div data-hud-detail class="origami-card px-2.5 py-2 w-[168px]">
+          <div class="flex justify-between items-center text-[11px] mb-1.5">
+            <span class="text-amber-300 font-bold">کیل‌استریک [X]</span>
+            <span class="font-tech text-xs text-white"><span id="hud-streak">0</span> KILL</span>
+          </div>
+          <div class="space-y-1 text-[11px]">
+            <div id="ks-uav" class="flex justify-between items-center px-1.5 py-0.5 bg-slate-800/70 border border-white/10 text-slate-400">
+              <span>دیدبان FPV [6]</span><span class="font-tech ks-val">3</span>
+            </div>
+            <div id="ks-agm" class="flex justify-between items-center px-1.5 py-0.5 bg-slate-800/70 border border-white/10 text-slate-400">
+              <span>موشک AGM [7]</span><span class="font-tech ks-val">4</span>
+            </div>
+            <div id="ks-swarm" class="flex justify-between items-center px-1.5 py-0.5 bg-slate-800/70 border border-white/10 text-slate-400">
+              <span>دسته پهپاد [8]</span><span class="font-tech ks-val">7</span>
+            </div>
+            <div id="ks-bomber" class="flex justify-between items-center px-1.5 py-0.5 bg-slate-800/70 border border-white/10 text-slate-400">
+              <span>بمب‌افکن [9]</span><span class="font-tech ks-val">9</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute top-3 right-3 flex flex-col items-end gap-2 max-w-xs">
+        <div class="origami-card px-3 py-1 flex items-center gap-3 text-[11px]">
+          <span class="flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="hud-online-status">آنلاین • ۱۲ بازیکن</span>
+          </span>
+          <span data-hud-detail class="font-tech text-slate-300">PING: <b id="hud-ping" class="text-cyan-300">34ms</b></span>
+          <span data-hud-detail class="font-tech text-slate-400"><b id="hud-fps">60</b> FPS</span>
+        </div>
+        <div id="killfeed" class="flex flex-col items-end gap-1 w-72"></div>
+      </div>
+      <div id="center-alerts" class="fixed top-[22%] left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5"></div>
+      <div id="incoming-warning" class="hidden fixed top-[30%] left-1/2 -translate-x-1/2 text-xs text-orange-200" role="status"></div>
+      <div id="jam-warning" class="hidden fixed top-[16%] left-1/2 -translate-x-1/2 z-[36] bg-rose-950/85 border border-rose-500 px-4 py-1.5 text-rose-300 text-sm font-black agm-blink shadow-lg">
+        اختلال سیگنال؛ برای فعال‌سازی ECCM توربو را نگه دارید.
+      </div>
+      <div id="target-hp-wrap" class="hidden fixed top-[57%] left-1/2 -translate-x-1/2 w-56 bg-slate-950/85 border border-rose-500/70 px-2.5 py-1">
+        <div class="flex justify-between text-[11px] font-bold mb-0.5">
+          <span id="target-hp-name" class="text-rose-300">تانک اوریگامی دشمن</span>
+          <span id="target-hp-val" class="font-tech text-amber-300">100%</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-800">
+          <div id="target-hp-bar" class="h-full bg-gradient-to-l from-amber-400 to-rose-600 w-full"></div>
+        </div>
+      </div>
+      <div id="reload-banner" class="hidden fixed top-[63%] left-1/2 -translate-x-1/2 bg-slate-950/85 border border-amber-400/60 px-3 py-1 text-xs font-bold text-amber-300">
+        در حال تا زدن خشاب جدید...
+      </div>
+      <div class="absolute bottom-4 left-4 flex flex-col gap-2">
+        <div class="origami-card px-4 py-3 w-64 border-r-4 border-emerald-400">
+          <div class="flex justify-between items-center mb-1.5">
+            <span class="text-xs font-bold text-slate-300">سلامت زره کاغذی</span>
+            <span id="hud-hp-num" class="font-tech text-xl font-bold text-emerald-400">100</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-800/90 overflow-hidden mb-2">
+            <div id="hud-hp-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 w-full transition-all duration-150"></div>
+          </div>
+          <div class="flex justify-between items-center text-[11px] text-slate-300">
+            <span data-hud-detail id="hud-stance">ایستاده | آماده</span>
+            <span id="hud-thermal-badge" class="px-1.5 py-0.5 bg-slate-800 border border-slate-600 text-slate-300 font-bold">
+              [T] حرارتی: خاموش
+            </span>
+          </div>
+          <div data-hud-detail id="combat-status" role="status">از پوشش‌ها استفاده کنید؛ سلامت در پناه بازیابی می‌شود.</div>
+        </div>
+      </div>
+      <div class="absolute bottom-4 right-4 flex flex-col items-end gap-2">
+        <div data-hud-detail class="flex items-center gap-2">
+          <div id="gadget-shield" class="origami-card px-3 py-1.5 flex items-center gap-2 border-b-2 border-cyan-400/80">
+            <div class="text-right">
+              <div class="text-[11px] font-bold text-cyan-300">سپر اوریگامی</div>
+              <div id="cd-shield" class="font-tech text-[11px] text-white">READY [Q]</div>
+            </div>
+            <div class="w-7 h-7 bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-300 font-tech text-xs">Q</div>
+          </div>
+          <div id="gadget-crane" class="origami-card px-3 py-1.5 flex items-center gap-2 border-b-2 border-orange-400/80">
+            <div class="text-right">
+              <div class="text-[11px] font-bold text-orange-300">نارنجک کرین</div>
+              <div id="cd-crane" class="font-tech text-[11px] text-white">READY [G]</div>
+            </div>
+            <div class="w-7 h-7 bg-orange-500/20 border border-orange-400/50 flex items-center justify-center text-orange-300 font-tech text-xs">G</div>
+          </div>
+          <div id="gadget-fpv" class="origami-card px-3 py-1.5 flex items-center gap-2 border-b-2 border-amber-400">
+            <div class="text-right">
+              <div class="text-[11px] font-bold text-amber-300">موشک کاغذی FPV</div>
+              <div id="cd-fpv" class="font-tech text-[11px] text-emerald-300">READY [E]</div>
+            </div>
+            <div class="w-7 h-7 bg-amber-500/25 border border-amber-400/70 flex items-center justify-center text-amber-300 font-tech text-xs">E</div>
+          </div>
+          <div id="gadget-jammer" class="origami-card px-3 py-1.5 flex items-center gap-2 border-b-2 border-fuchsia-400/80">
+            <div class="text-right">
+              <div class="text-[11px] font-bold text-fuchsia-300">گنبد ضد-FPV</div>
+              <div id="cd-jammer" class="font-tech text-[11px] text-white">READY [F]</div>
+            </div>
+            <div class="w-7 h-7 bg-fuchsia-500/20 border border-fuchsia-400/50 flex items-center justify-center text-fuchsia-300 font-tech text-xs">F</div>
+          </div>
+        </div>
+        <div class="origami-card px-4 py-3 w-76 border-l-4 border-amber-400">
+          <div class="flex justify-between items-baseline">
+            <div>
+              <div id="hud-weapon-name" class="text-sm font-extrabold text-amber-300">تفنگ هجومی تاشو AR-26</div>
+              <div data-hud-detail id="hud-weapon-sub" class="text-[11px] text-slate-400">تمام‌خودکار • نشانه هولوگرافیک [کلیک راست]</div>
+            </div>
+            <div class="text-left font-tech">
+              <span id="hud-ammo" class="text-3xl font-bold text-white">30</span>
+              <span class="text-slate-500 text-sm">/</span>
+              <span id="hud-reserve" class="text-base text-slate-300">150</span>
+            </div>
+          </div>
+          <div data-hud-detail class="grid grid-cols-4 gap-1 mt-2.5 text-[10px]">
+            <div id="slot-0" class="px-1.5 py-1 bg-amber-500/25 border border-amber-400 text-amber-200 font-bold text-center">[1] تفنگ</div>
+            <div id="slot-1" class="px-1.5 py-1 bg-slate-800/80 border border-white/10 text-slate-400 text-center">[4] تک‌تیر</div>
+            <div id="slot-2" class="px-1.5 py-1 bg-slate-800/80 border border-white/10 text-slate-400 text-center">[E] FPV</div>
+            <div id="slot-3" class="px-1.5 py-1 bg-slate-800/80 border border-white/10 text-slate-400 text-center">[Z] چاقو</div>
+            <div id="slot-4" class="px-1.5 py-1 bg-slate-800/80 border border-white/10 text-slate-400 text-center">[2] SMG</div>
+            <div id="slot-5" class="px-1.5 py-1 bg-slate-800/80 border border-white/10 text-slate-400 text-center">[5] LMG</div>
+            <div id="slot-7" class="px-1.5 py-1 bg-slate-800/80 border border-white/10 text-slate-400 text-center">[3] شاتگان</div>
+          </div>
+        </div>
+      </div>
+      <div id="hud-clean-hint">H: حالت راهنما و همهٔ جزئیات • J: آموزش کامل • C: نشستن / برخاستن</div>
+      <aside id="game-help" hidden aria-label="راهنمای کنترل بازی" dir="rtl">
+        <h2>راهنمای عملیات <small>J: بستن آموزش • چرخ ماوس: پیمایش • H: حالت خلوت / جزئیات</small></h2>
+        <div id="help-context" role="status"></div>
+        <section><b>موبایل</b><p>جوی‌استیک چپ: حرکت؛ فشار کامل رو به بالا: دویدن؛ کشیدن سمت راست: نگاه و هدایت. شلیک را نگه دار؛ دکمهٔ دوربین روشن/خاموش است. پرش در پرواز توربو است. ابزارها: FPV، AGM، سپر، نارنجک، دید حرارتی و همهٔ جایزه‌ها. با نشستن حین دویدن اسلاید کن.</p></section>
+        <section><b>تانک خودی</b><p>کنار تانک خالی خودی N بزن. WASD هدایت، ماوس نشانه‌روی، شلیک توپ و N خروج. در موبایل ابزارها ← تانک. R تعویض توپ و مسلسل؛ در موبایل ابزارها ← بارگذاری / تعویض سلاح. مسلسل با شلیک مداوم داغ می‌شود. فقط یک سرنشین؛ انفجار تانک مرگ سرنشین است. توپ هر ۴٫۱ ثانیه یک شلیک با شعاع محدود دارد. حرارتی: خودی سبز و دشمن قرمز، بدون نوشته و کادر؛ پشت دیوار و سقف سالم را نشان نمی‌دهد.</p></section><section><b>تغییرات تاکتیکی</b><p>چند کاور مقوایی منتخب با شلیک آسیب می‌بینند و می‌شکنند؛ ساختمان‌ها و دیوارهای اصلی محکم می‌مانند. برای تعمیر تأسیسات خراب نزدیک شو و L را چهار ثانیه نگه دار؛ در موبایل از ابزارها «تعمیر» را نگه دار. حرکت سریع، تیرخوردن و شلیک تعمیر را قطع می‌کند. با پرش نزدیک مانع کوتاه، از لبه بالا برو. تنظیم تکان دوربین و کنترل موبایل در منو و توقف است.</p></section>
+        <section><b>حرکت و نبرد</b><p>WASD حرکت • ماوس نگاه • Shift دویدن • Space پرش<br>C یک‌بار: نشستن؛ دوباره C: برخاستن. در حالت نشسته با WASD حرکت کن. Ctrl استفاده نکن؛ Ctrl+W تب مرورگر را می‌بندد.<br>حین دویدن C: اسلاید؛ WASD و ماوس: تغییر جهت؛ Space: خروج با پرش.</p>
+        <p>کلیک چپ شلیک • کلیک راست دوربین • R خشاب / چرخاندن چاقو<br>1 تفنگ هجومی، 2 مسلسل سبک، 3 شات‌گان، 4 تک‌تیر، 5 تیربار، E پهپاد، Z چاقو • چرخ ماوس تعویض • V ضربه سریع<br>شات‌گان دولول: R بارگذاری؛ کلیک چپ با داشتن فشنگ، بارگذاری را قطع و شلیک می‌کند. هر شلیک یک فشنگ با ۸ ساچمه؛ در فاصلهٔ نزدیک مؤثر و در دوربرد ضعیف است.<br>اسنایپر: کلیک راست را نگه دار و تا کامل‌شدن دوربین مکث کن؛ بدون دوربین یا حین حرکت دقت کم است.</p></section>
+        <section><b>FPV — موشک هدایت‌شونده</b><p>E برای پرتاب (یا انتخاب پرتابگر با چرخ ماوس و کلیک چپ). پس از ورود به دوربین: با ماوس هدایت کن؛ W یا Space را برای توربو نگه دار؛ S ترمز؛ A/D کج‌شدن جانبی. به هدف برخورد کن یا با کلیک چپ / E منفجر کن. هنگام اختلال، توربو را نگه دار تا ECCM فعال شود. تا پایان پرواز بدن سرباز بی‌حرکت است.</p></section>
+        <section><b>کیل‌استریک‌ها — ابتدا باید به دستشان بیاوری</b><p>حذف‌های پی‌درپی: 3 حذف ← رادار [6]، 4 حذف ← AGM [7]، 7 حذف ← دسته FPV [8]، 9 حذف ← بمب‌افکن [9]. کلید X قوی‌ترین جایزهٔ آماده را مصرف می‌کند؛ با H حالت راهنما را فعال کن و موجودی را ببین.</p>
+        <p><b>AGM مرحله‌به‌مرحله:</b> 7 را بزن تا دوربین پهپاد باز شود. با ماوس هدف را تنظیم کن؛ کلیک چپ موشک را شلیک می‌کند. بعد از شلیک با ماوس هدایت کن؛ Space یا کلیک راست توربو؛ E یا Enter شیرجهٔ نهایی. پیش از شلیک Q لغو می‌کند و موشک ذخیره می‌ماند. برای عبور از جمر، توربو را نگه دار.</p></section>
+        <section><b>نفت خارک</b><p>مخازن سفید، خط زرد انتقال و بازوهای نارنجی بارگیری قابل آسیب‌اند. آسیب کافی، آتش و دود محلیِ ۱۸ثانیه‌ای ایجاد می‌کند. نزدیک نشت نمان؛ دود دید بات‌ها را می‌بندد. آتش زنجیره‌ای نیست؛ پس از مهار و تعمیر، تأسیسات دوباره فعال می‌شوند. هر تأسیسات فقط یک بار در مسابقه ۵۰ امتیاز خرابکاری دارد.</p></section>
+        <section><b>تأسیسات تعاملی نقشه</b><p>سازه‌های اصلی نقشه را هدف بگیر؛ در کویر و خارک، خودِ دیش رادار هدف است؛ با شلیک یا انفجار از کار می‌افتد و خودکار تعمیر می‌شود. کویر: قطع رادار همه؛ بندر: اصابت به کابل جرثقیل غربی، توقف جرثقیل و نشت بخار؛ کوهستان: اصابت به آنتن رصدخانهٔ مرکزی، قطع پرتاب FPV و حملات هوایی جدید؛ شهر: اصابت به چراغ مرکزی بازار، قطع تدارکات؛ کاخ سفید: اصابت به میز آبی اتاق عملیات، قطع دید حرارتی؛ خارک: قطع رادار با آسیب به رادار ساحلی موجود. اثرها تیمی نیستند و به نفع همه یا علیه همه عمل می‌کنند.</p></section>
+        <section><b>صدای نسخهٔ جدید</b><p>صدای فارسی تازه با ۶۳ دیالوگ کوتاه، مکث‌های کوتاه‌شده و زیرنویس هماهنگ. تیرها از نمونه‌های ضبط‌شده استفاده می‌کنند؛ صدای موتور پهپاد با دور موتور و فاصله تغییر می‌کند. موسیقی حماسی دو لایه با اوج‌گیری هنگام فرمان فرمانده؛ سه گویندهٔ قابل انتخاب در تنظیمات. منابع افکت: The Free Firearm Sound Library و LudwigMueller؛ همگی CC0. هیچ دانلودی در زمان بازی لازم نیست.</p></section><section><b>صدا</b><p>پیام‌های فارسی برای FPV، AGM، پشتیبانی و هشدارها پخش می‌شوند. هنگام صحبت دستیار، موسیقی و افکت‌ها کمی آرام‌تر می‌شوند. ولوم اصلی، تیرها، دستیار و موسیقی در منو و صفحهٔ توقف جداگانه قابل تنظیم‌اند. گزینهٔ «زیرنویس دستیار» متن هم‌زمان پیام‌های صوتی را روشن یا خاموش می‌کند؛ انتخابت ذخیره می‌شود.</p></section>
+        <section><b>ابزارها</b><p>Q سپر • G نارنجک • F جمر ضدپهپاد • T دید حرارتی • Tab جدول امتیازات. راهنما بازی را متوقف نمی‌کند.</p></section>
+      </aside>
+      <div data-hud-detail class="absolute bottom-3 left-1/2 -translate-x-1/2 hidden xl:flex items-center gap-2.5 bg-slate-950/65 border border-white/10 px-3.5 py-1 text-[11px] text-slate-300 whitespace-nowrap">
+        <span><b class="text-amber-300">WASD</b> حرکت</span>
+        <span><b class="text-amber-300">Shift/C</b> دویدن / نشستن با یک فشار C (بدون Ctrl) • هنگام دویدن C: اسلاید • WASD + ماوس: پیچیدن</span>
+        <span><b class="text-rose-300">V / Z</b> ضربه سریع / چاقو</span>
+        <span><b class="text-amber-300">R</b> خشاب</span>
+        <span><b class="text-cyan-300">T</b> حرارتی</span>
+        <span><b class="text-amber-300">E</b> موشک FPV</span>
+        <span><b class="text-cyan-300">Q</b> سپر</span>
+        <span><b class="text-orange-300">G</b> کرین</span>
+        <span><b class="text-fuchsia-300">F</b> ضد-FPV</span>
+        <span><b class="text-emerald-300">X</b> AGM</span>
+        <span><b class="text-slate-200">TAB</b> جدول</span>
+      </div>
+    </div>
+    <div id="touch-layout-bar" hidden dir="rtl"><span>دکمه‌ها را بکش و جابجا کن؛ بازی متوقف است.</span><button id="save-touch-layout">ذخیره و بازگشت</button><button id="reset-touch-layout">چیدمان اولیه</button></div>
+    <div id="touch-controls" dir="rtl" aria-label="کنترل لمسی بازی">
+ <div id="touch-look" aria-label="کشیدن برای نگاه و هدایت"></div>
+ <div id="touch-stick" data-mobile-control data-layout-id="classic-stick"><div id="touch-knob"></div><span>حرکت</span><i></i></div>
+ <div id="touch-top"><button data-action="pause" aria-label="توقف">Ⅱ</button><button data-action="tools">ابزارها</button><button data-key="KeyO">فرمان</button><button data-action="fullscreen" aria-label="تمام صفحه">⛶</button></div>
+ <div id="touch-actions">
+  <button id="touch-fire-left" data-mobile-control data-layout-id="classic-fire-left" data-action="fire" aria-label="شلیک سمت چپ"><span data-icon="fire"></span><small>شلیک</small></button>
+  <button id="touch-fire" data-mobile-control data-layout-id="classic-fire-right" data-action="fire" aria-label="شلیک و کشیدن برای نشانه‌گیری"><span data-icon="fire"></span><small data-fire-label>شلیک</small></button>
+  <button id="touch-aim" data-mobile-control data-layout-id="classic-aim" data-action="aim" aria-label="نشانه‌روی"><span data-icon="aim"></span><small>دوربین</small></button>
+  <button id="touch-jump" data-mobile-control data-layout-id="classic-jump" data-hold="Space"><span data-icon="jump"></span><small>پرش</small></button>
+  <button id="touch-crouch" data-mobile-control data-layout-id="classic-crouch" data-key="KeyC"><span data-icon="crouch"></span><small>نشستن</small></button>
+  <button id="touch-reload" data-mobile-control data-layout-id="classic-reload" data-key="KeyR"><span data-icon="reload"></span><small>خشاب</small></button>
+  <button id="touch-sprint" data-mobile-control data-layout-id="classic-sprint" data-action="sprint"><span data-icon="sprint"></span><small>دویدن</small></button>
+  <button id="touch-grenade" data-mobile-control data-layout-id="classic-grenade" data-key="KeyG"><span data-icon="grenade"></span><small>نارنجک</small></button>
+  <button id="touch-swap" data-mobile-control data-layout-id="classic-swap" data-action="swap"><span data-icon="swap"></span><small>تعویض</small></button>
+ </div>
+ <div id="touch-weapon-dock"><button id="touch-current-weapon" data-action="arsenal"><span data-icon="rifle"></span><span data-current-name>هجومی</span><b data-current-ammo>30 / 180</b></button><button id="touch-backup-weapon" data-action="swap"><span data-icon="swap"></span><span data-backup-name>مسلسل سبک</span><small>تعویض سریع</small></button><button data-action="arsenal" id="touch-arsenal-open" aria-label="فهرست همهٔ سلاح‌ها">⌃</button></div>
+ <div id="touch-vitals"><span data-mobile-health>100 HP</span><div><i data-mobile-health-bar></i></div><span data-mobile-reload></span></div>
+ <div id="touch-arsenal" hidden><header>انتخاب سلاح <button data-action="arsenal">بستن ×</button></header><div data-mobile-weapons></div></div>
+ <div id="touch-tools" hidden>
+  <button data-action="tools">بستن ×</button><button data-key="KeyE">FPV / انفجار / شیرجه</button><button data-key="KeyQ">سپر / لغو AGM</button>
+  <button data-key="KeyN">تانک: سوار / خروج</button><button data-key="KeyF">جمر</button><button data-key="KeyT">حرارتی</button>
+  <button data-key="Digit6">دیدبان</button><button data-key="Digit7">AGM</button><button data-key="Digit8">دسته FPV</button><button data-key="Digit9">بمب‌افکن</button>
+  <button data-key="KeyZ">چاقو</button><button data-key="KeyV">ضربه سریع</button><button data-hold="Tab">جدول</button>
+  <button data-hold="KeyL">نگه‌دار: تعمیر / مهار</button><button data-key="KeyH">جزئیات HUD</button><button data-key="KeyJ">راهنما</button><button data-action="layout">چیدمان دکمه‌ها</button>
+ </div>
+ <div id="touch-flight-hint"></div><div id="touch-rotate">برای میدان دید بازتر، گوشی را افقی بگیر ↻</div>
+</div>
+    <div id="tank-ride-hint" hidden dir="rtl" style="position:fixed;bottom:110px;left:50%;transform:translateX(-50%);z-index:35;color:#cff3ff;background:#102432dd;padding:7px 12px;border-radius:6px;font-size:12px;pointer-events:none"></div>
+    <canvas id="sensor-iff" aria-hidden="true" style="display:none;position:fixed;inset:0;pointer-events:none;z-index:22"></canvas>
+    <div id="repair-hint" hidden dir="rtl" style="position:fixed;bottom:145px;left:50%;transform:translateX(-50%);z-index:35;background:#102432d9;color:#b0edf1;border-radius:5px;padding:5px 10px;font-size:11px;pointer-events:none"></div>
+    <div id="radio-subtitle" hidden dir="rtl" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="menu-overlay" class="fixed inset-0 z-40 flex items-center justify-center p-4 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/75 overflow-y-auto">
+      <div class="menu-layout w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto">
+        <div class="lg:col-span-8 origami-card paper-stripe p-6 border-t-4 border-amber-400">
+          <div class="flex flex-wrap justify-between items-start gap-3 mb-5">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-bold mb-2">
+                <span>ORIGAMI WARFARE 2026</span>
+                <span>•</span>
+                <span>شوتر اول شخص تاکتیکی آنلاین</span>
+              </div>
+              <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white">
+                نبرد کاغذی <span class="text-amber-400">۲۰۲۶</span>
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                چهار میدان نبرد کاغذی؛ مسیرت را پیدا کن، پناه بگیر و ورق نبرد را برگردان.
+              </p>
+            </div>
+            <div class="text-left">
+              <div class="text-[11px] text-emerald-400 font-bold flex items-center gap-1.5 justify-end">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                نبرد با ربات‌ها یا اتصال به دوستان
+              </div>
+              <div class="font-tech text-xs text-slate-400 mt-0.5">FIELD UPDATE / 2026.6</div>
+            </div>
+          </div>
+          <section class="mb-5" aria-labelledby="map-picker-title">
+            <div class="flex justify-between items-center mb-2">
+              <h2 id="map-picker-title" class="text-xs font-bold text-amber-300">محیط عملیات</h2>
+              <button id="btn-map-preview" type="button" class="text-[11px] text-cyan-300 underline underline-offset-4 cursor-pointer">تماشای محیط سه‌بعدی</button>
+            </div>
+            <div class="map-options" role="group" aria-label="انتخاب نقشه">
+              <button type="button" class="map-choice" data-map="desert" aria-pressed="true" style="--map-color:#e9b76f"><small>01 / DUNE</small><strong>پایگاه کویری</strong></button>
+              <button type="button" class="map-choice" data-map="harbor" aria-pressed="false" style="--map-color:#67d6dd"><small>02 / TIDELINE</small><strong>بندر کاغذی</strong></button>
+              <button type="button" class="map-choice" data-map="alpine" aria-pressed="false" style="--map-color:#c6deff"><small>03 / WHITEOUT</small><strong>ارتفاعات برفی</strong></button>
+              <button type="button" class="map-choice" data-map="city" aria-pressed="false" style="--map-color:#f0a58b"><small>04 / OLD QUARTER</small><strong>محله تاخورده</strong></button>
+              <button type="button" class="map-choice map-choice-special" data-map="whitehouse" aria-pressed="false" style="--map-color:#fbbf24"><small>★ 05 / SPECIAL OPS</small><strong>داخل کاخ سفید</strong></button>
+              <button type="button" class="map-choice map-choice-special" data-map="kharg" aria-pressed="false" style="--map-color:#34d399"><small>★ 06 / SPECIAL OPS</small><strong>جزیره خارک (مهار جزایر)</strong></button>
+            </div>
+            <p id="mission-caption" class="text-[11px] text-slate-300 mt-2" aria-live="polite"></p>
+          </section>
+          <div class="mb-5">
+            <div class="text-xs font-bold text-amber-300 mb-2">۱. انتخاب جبهه عملیاتی ۲۰۲۶:</div>
+            <p id="ffa-faction-note" hidden style="font-size:11px;color:#67e8f9;margin:0 0 8px">در حالت همه علیه همه جبهه‌ای وجود ندارد؛ هر مبارز رنگ مستقل دارد.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="faction-cards">
+              <button data-faction="iran" class="faction-card origami-btn text-right p-3.5 bg-emerald-950/60 border-2 border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.25)] cursor-pointer">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-base font-black text-emerald-300">ایران</span>
+                  <span id="faction-badge-iran" class="font-tech text-[10px] px-1.5 py-0.5 bg-emerald-500/25 text-emerald-200">PARS OPS</span>
+                </div>
+                <div class="text-[11px] text-slate-300">یگان تاکتیکی پارس</div>
+                <div class="text-[10px] text-emerald-300/90 mt-1.5">ویژگی: شارژ سریع‌تر موشک کاغذی FPV</div>
+              </button>
+              <button data-faction="usa" class="faction-card origami-btn text-right p-3.5 bg-slate-900/75 border border-white/15 hover:border-amber-400/70 cursor-pointer">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-base font-black text-amber-300">آمریکا</span>
+                  <span id="faction-badge-usa" class="font-tech text-[10px] px-1.5 py-0.5 bg-amber-500/20 text-amber-200">EAGLE TF</span>
+                </div>
+                <div class="text-[11px] text-slate-300">نیروی واکنش ایگل</div>
+                <div class="text-[10px] text-amber-300/90 mt-1.5">ویژگی: ۵ سلامت و ۵ گلوله بیشتر</div>
+              </button>
+              <button data-faction="israel" class="faction-card origami-btn text-right p-3.5 bg-slate-900/75 border border-white/15 hover:border-sky-400/70 cursor-pointer">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-base font-black text-sky-300">اسرائیل</span>
+                  <span class="font-tech text-[10px] px-1.5 py-0.5 bg-sky-500/20 text-sky-200">STAR UNIT</span>
+                </div>
+                <div class="text-[11px] text-slate-300">تیپ دفاعی ستاره</div>
+                <div class="text-[10px] text-sky-300/90 mt-1.5">ویژگی: سپر اوریگامی مقاوم‌تر</div>
+              </button>
+            </div>
+          </div>
+          <div class="mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="text-xs font-bold text-amber-300">۲. انتخاب حالت نبرد:</div>
+              <span id="special-mode-lock" class="hidden text-[10px] font-bold px-2 py-0.5 bg-amber-500/20 border border-amber-400/60 text-amber-200">★ مأموریت ویژه: فقط تسلط تاکتیکی (A/B/C)</span>
+              <button id="btn-persian-heroes" type="button" class="text-[10px] font-bold px-2 py-0.5 bg-emerald-500/15 border border-emerald-400/50 text-emerald-200 cursor-pointer hover:bg-emerald-500/25">نشان‌های فرماندهی — زمینی / هوافضا / دریایی</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2" id="mode-cards">
+              <button data-mode="domination" class="mode-card origami-btn p-2.5 text-right bg-amber-500/20 border-2 border-amber-400 cursor-pointer">
+                <div class="text-xs font-extrabold text-amber-300">تسلط تاکتیکی (A/B/C)</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">تصرف نقاط کلیدی + تانک‌های اوریگامی</div>
+              </button>
+              <button data-mode="tdm" class="mode-card origami-btn p-2.5 text-right bg-slate-900/75 border border-white/15 cursor-pointer">
+                <div class="text-xs font-extrabold text-slate-200">نبرد تیمی کلاسیک</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">سبک کالاف دیوتی • اولین تیم با ۴۰ امتیاز</div>
+              </button>
+              <button data-mode="threeway" class="mode-card origami-btn p-2.5 text-right bg-slate-900/75 border border-white/15 cursor-pointer">
+                <div class="text-xs font-extrabold text-slate-200">جنگ سه‌جانبه ۲۰۲۶</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">ایران در برابر آمریکا در برابر اسرائیل!</div>
+              </button>
+              <button data-mode="ffa" class="mode-card origami-btn p-2.5 text-right bg-slate-900/75 border border-white/15 cursor-pointer">
+                <div class="text-xs font-extrabold text-rose-300">Free For All — همه علیه همه</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">هیچ هم‌تیمی وجود ندارد؛ اولین نفر با ۳۰ حذف برنده است!</div>
+              </button>
+            </div>
+          </div>
+<details class="play-settings" style="padding:10px;background:#102130bb;border:1px solid #ffffff20;border-radius:8px;margin:7px 0;font-size:11px;color:#dceaf4">
+ <summary style="cursor:pointer;color:#a9dce8;font-weight:bold">تنظیم حرکت، دوربین و کنترل موبایل</summary>
+ <label>نوع کنترل <select data-control-mode><option value="auto">خودکار</option><option value="desktop">ماوس و کیبورد / لپ‌تاپ</option><option value="touch">لمسی / موبایل و تبلت</option></select></label>
+ <p data-control-status style="font-size:10px;color:#b3c8d5;margin:5px 0"></p>
+ <button type="button" data-apply-control style="padding:6px 10px;background:#23566a;border:1px solid #82bece;border-radius:5px">اعمال نوع کنترل و بارگذاری دوباره</button>
+ <p style="font-size:10px;color:#b3c8d5">انتخاب ذخیره می‌شود؛ اعمال آن بازی جاری را از ابتدا بارگذاری می‌کند.</p>
+ <label>تکان راه‌رفتن <input data-play="bob" type="range" min="0" max="1" step=".1"></label>
+ <label>لرزش افکت‌ها <input data-play="shake" type="range" min="0" max="1" step=".1"></label>
+ <div class="touch-settings-only">
+ <label>حساسیت نگاه <input data-play="look" type="range" min=".4" max="2" step=".1"></label>
+ <label>حساسیت دوربین <input data-play="ads" type="range" min=".4" max="2" step=".1"></label>
+ <label>حساسیت اسنایپر <input data-play="sniper" type="range" min=".4" max="2" step=".1"></label>
+ <label>اندازهٔ کنترل‌ها <input data-play="touchSize" type="range" min=".75" max="1.35" step=".05"></label>
+ <label>شفافیت کنترل‌ها <input data-play="touchAlpha" type="range" min=".3" max="1" step=".05"></label>
+ <label><span>سقف فریم</span><select data-play="fps"><option value="60">۶۰ فریم</option><option value="30">۳۰ فریم / سبک‌تر</option></select></label>
+ <label><span>دویدن خودکار جوی‌استیک</span><input data-play="autoSprint" type="checkbox"></label>
+ <label><span>نگه‌داشتن دکمهٔ دوربین (به‌جای روشن/خاموش)</span><input data-play="aimHold" type="checkbox"></label>
+ <label><span>کاهش ملایم حساسیت روی دشمن؛ فقط با بات، بدون قفل</span><input data-play="aimAssist" type="checkbox"></label>
+ <button type="button" data-edit-touch style="padding:8px 12px;background:#23566a;border:1px solid #82bece;border-radius:6px;margin-top:7px">جابجایی دکمه‌ها و جوی‌استیک</button>
+ </div>
+</details>
+<div class="audio-mixer" style="padding:10px;background:#102130cc;border:1px solid #ffffff20;border-radius:8px;font-size:11px">
+  <strong style="color:#8fdce7">تنظیم صدای بازی</strong>
+  <label>صدای اصلی <input data-audio="master" type="range" min="0" max="1" step=".05"></label>
+  <label>تیر و افکت‌ها <input data-audio="sfx" type="range" min="0" max="1" step=".05"></label>
+  <label>دستیار صوتی <input data-audio="voice" type="range" min="0" max="1" step=".05"></label>
+  <label>موسیقی <input data-audio="music" type="range" min="0" max="1" step=".02"></label>
+  <label style="display:block;margin:10px 0">گوینده <select data-audio="narrator" style="background:#111827;color:white;border:1px solid #64748b;border-radius:8px;padding:8px"><option value="default">فارسی ۱ — پرانرژی (پیش‌فرض)</option><option value="fa">فارسی ۲ — حماسی</option><option value="elder">فارسی ۳ — فرماندهٔ کهنه‌کار</option><option value="en">English — Commander</option><option value="squad5">آزمایشی — گروه رادیویی فارسی (۴ صدا)</option></select></label><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:5px"><label><input data-audio="radioEnabled" type="checkbox"> گوینده</label><label><input data-audio="musicEnabled" type="checkbox"> موسیقی</label><label><input data-audio="subtitles" type="checkbox"> زیرنویس دستیار</label></div>
+</div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="btn-deploy" class="origami-btn flex-1 min-w-[220px] py-3.5 px-6 bg-gradient-to-l from-amber-500 via-orange-500 to-amber-500 text-slate-950 font-black text-lg shadow-[0_0_30px_rgba(245,158,11,0.45)] cursor-pointer">
+              شروع عملیات تاکتیکی ◀
+            </button>
+            <div class="flex items-center gap-2 text-xs text-slate-300 bg-slate-900/80 border border-white/10 px-3 py-2">
+              <label for="menu-sens" class="whitespace-nowrap">حساسیت ماوس:</label>
+              <input id="menu-sens" type="range" min="0.4" max="2.5" step="0.1" value="1.1" class="w-20 accent-amber-400" />
+            </div>
+          </div>
+          <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+            
+            <div class="flex items-center gap-2 text-slate-300">
+              <label for="quality-select" class="text-[11px] text-slate-400">کیفیت گرافیک:</label>
+              <select id="quality-select" class="bg-slate-950 border border-white/20 px-2.5 py-1.5 text-xs text-white">
+                <option value="fast">فوق‌روان (ضد لگ)</option>
+                <option value="balanced" selected>متعادل و روان (پیشنهادی)</option>
+                <option value="high">سینمایی بالا</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <div class="origami-card p-4 border-t-2 border-cyan-400">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-sm font-extrabold text-cyan-300">اتاق آنلاین چندنفره</span>
+              <span id="lobby-online-pill" class="text-[10px] px-2 py-0.5 bg-cyan-500/20 text-cyan-200 rounded-xs font-bold">آماده اتصال</span>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div>
+                <label class="block text-slate-400 mb-1">نام رزمی شما (Callsign):</label>
+                <input id="input-callsign" type="text" value="شبح_اوریگامی" maxlength="16" class="w-full bg-slate-950/90 border border-white/15 px-3 py-1.5 text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">کد اتاق آنلاین (برای بازی با دوستان یا چند تب):</label>
+                <div class="flex gap-1.5">
+                  <input id="input-room" type="text" value="PAPER-2026" maxlength="16" class="flex-1 font-tech uppercase bg-slate-950/90 border border-white/15 px-3 py-1.5 text-cyan-300 focus:outline-none focus:border-cyan-400" />
+                  <button id="btn-connect-room" class="origami-btn px-3 py-1.5 bg-cyan-500/25 border border-cyan-400 text-cyan-200 font-bold cursor-pointer">اتصال</button>
+                </div>
+              </div>
+              <label class="block text-slate-300">حضور هوش مصنوعی در اتاق:
+                <select id="bots-select" class="w-full mt-1 bg-slate-950 border border-white/20 px-3 py-2 text-white">
+                  <option value="on">با بات (تمرینی / ترکیبی)</option>
+                  <option value="off">بدون بات — فقط بازیکنان واقعی</option>
+                </select>
+              </label>
+              <p class="text-[11px] text-slate-400">همهٔ اعضای اتاق این گزینه را یکسان انتخاب کنند. بدون بات، سرباز و تانک خودکار ساخته نمی‌شود؛ تا ورود دوستتان اتاق خالی می‌ماند.</p>
+              <div id="room-status-text" class="text-[11px] text-slate-400 leading-relaxed bg-slate-950/60 p-2 border border-white/5">
+                برای اتصال، کد اتاق، نقشه، حالت بازی و درجه سختی را یکسان انتخاب کنید. اتصال بین دستگاه‌ها به WebRTC و دسترسی شبکه وابسته است.
+              </div>
+            </div>
+          </div>
+          <div class="origami-card paper-stripe p-4 border-l-4 border-amber-400">
+            <div class="flex items-center justify-between mb-2 gap-2">
+              <div>
+                <div class="font-tech text-[10px] tracking-widest text-amber-300">FIELD ORDERS / دستور روز</div>
+                <div class="text-sm font-extrabold text-white">اهداف امروز</div>
+              </div>
+              <div id="orders-streak" class="text-[11px] font-bold text-amber-200 bg-amber-500/15 px-2 py-1">زنجیره فرمان: ۰</div>
+            </div>
+            <div id="orders-list" class="space-y-1.5 text-[11px]"></div>
+          </div>
+          <section class="origami-card p-4 border-t-2 border-emerald-400" aria-labelledby="balance-title">
+            <h2 id="balance-title" class="text-sm font-extrabold text-emerald-300 mb-3">ریتم نبرد، به انتخاب تو</h2>
+            <label for="difficulty-select" class="text-xs text-slate-300 block mb-1.5">درجه سختی ربات‌ها</label>
+            <select id="difficulty-select" class="w-full bg-slate-950 border border-white/20 px-3 py-2 text-xs text-white">
+              <option value="relaxed">آرام / فرصت بیشتر برای یادگیری</option>
+              <option value="standard" selected>متعادل / پیشنهاد ما</option>
+              <option value="veteran">چالشی / واکنش سریع‌تر دشمن</option>
+            </select>
+            <p id="difficulty-caption" class="text-[11px] leading-6 text-slate-400 mt-2" aria-live="polite"></p>
+            <label class="flex items-start gap-2 mt-3 text-xs text-slate-200 cursor-pointer">
+              <input id="auto-defense" type="checkbox" checked class="mt-1 accent-fuchsia-400" />
+              <span>دفاع اضطراری خودکار<span class="block text-[10px] text-slate-400 mt-1">اگر جمر آماده باشد، پهپاد نزدیک را مهار می‌کند. کنترل دستی: F</span></span>
+            </label>
+            <p class="text-[10px] text-slate-400 mt-3 leading-5">حفاظت کوتاه پس از احیا با اولین شلیک پایان می‌یابد. جعبه‌های سبز، سلامت و مهمات می‌دهند.</p>
+          </section>
+          <div class="origami-card p-4 flex-1">
+            <div class="text-sm font-extrabold text-amber-300 mb-2.5">امکانات خلاقانه و کنترل‌ها</div>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+              <div class="bg-slate-900/80 px-2 py-1.5 border border-white/10"><b class="text-amber-300 font-tech">WASD</b> حرکت و دویدن</div>
+              <div class="bg-slate-900/80 px-2 py-1.5 border border-white/10"><b class="text-amber-300">کلیک چپ/راست</b> شلیک / زوم</div>
+              <div class="bg-slate-900/80 px-2 py-1.5 border border-amber-400/40"><b class="text-amber-300 font-tech">E / 3</b> پرواز موشک کاغذی FPV</div>
+              <div class="bg-slate-900/80 px-2 py-1.5 border border-cyan-400/40"><b class="text-cyan-300 font-tech">T</b> دوربین حرارتی FLIR</div>
+              <div class="bg-slate-900/80 px-2 py-1.5 border border-cyan-400/30"><b class="text-cyan-300 font-tech">Q</b> باز کردن سپر اوریگامی</div>
+              <div class="bg-slate-900/80 px-2 py-1.5 border border-orange-400/30"><b class="text-orange-300 font-tech">G</b> نارنجک کرین آتشین</div>
+              <div class="bg-slate-900/80 px-2 py-1.5 border border-fuchsia-400/40"><b class="text-fuchsia-300 font-tech">F</b> گنبد اختلال ضد-FPV</div>
+              <div class="bg-slate-900/80 px-2 py-1.5 border border-emerald-400/40"><b class="text-emerald-300 font-tech">X</b> موشک AGM از پهپاد و کیل‌استریک</div>
+              <div class="bg-slate-900/80 px-2 py-1.5 border border-rose-400/40"><b class="text-rose-300 font-tech">V / Z</b> ضربه سریع / چاقوی اوریگامی</div>
+              <div class="bg-slate-900/80 px-2 py-1.5 border border-white/10"><b class="text-slate-200 font-tech">R / C</b> خشاب / چرخش چاقو / نشستن</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="map-preview-bar" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[min(92vw,600px)] items-center justify-between gap-4 bg-slate-950/85 border border-white/20 px-5 py-4">
+        <div><div class="font-tech text-[10px] text-cyan-300">LIVE ENVIRONMENT PREVIEW</div><div id="preview-map-name" class="font-bold text-white mt-1">پایگاه کویری</div></div>
+        <button id="btn-close-preview" type="button" class="origami-btn cursor-pointer bg-amber-400 text-slate-950 font-bold px-4 py-2 text-xs">بازگشت به انتخاب عملیات</button>
+      </div>
+    </div>
+    <div id="pause-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+      <div class="origami-card p-6 w-full max-w-md border-t-4 border-amber-400 text-center">
+        <h2 class="text-2xl font-black text-white mb-1">توقف عملیات</h2>
+        <p class="text-xs text-slate-400 mb-5">شبیه‌سازی محلی متوقف است؛ برای بازگشت کلیک کنید.</p>
+        <div class="space-y-3 mb-5 text-right text-xs">
+          <div class="flex justify-between items-center bg-slate-900/80 p-2.5 border border-white/10">
+            <span>حساسیت ماوس</span>
+            <input id="pause-sens" type="range" min="0.4" max="2.5" step="0.1" value="1.1" class="w-36 accent-amber-400" />
+          </div>
+          <div class="flex justify-between items-center bg-slate-900/80 p-2.5 border border-white/10">
+            <span>کیفیت گرافیک</span>
+            <select id="pause-quality" class="bg-slate-950 border border-white/20 px-2.5 py-1 text-xs text-white">
+              <option value="fast">فوق‌روان (ضد لگ)</option>
+              <option value="balanced" selected>متعادل و روان</option>
+              <option value="high">سینمایی بالا</option>
+            </select>
+          </div>
+          <div class="flex justify-between items-center bg-slate-900/80 p-2.5 border border-white/10">
+            <span>صدای بازی</span>
+            <button id="btn-toggle-mute" class="px-3 py-1 bg-emerald-500/25 border border-emerald-400 text-emerald-300 font-bold cursor-pointer">روشن</button>
+          </div>
+        </div>
+<details class="play-settings" style="padding:10px;background:#102130bb;border:1px solid #ffffff20;border-radius:8px;margin:7px 0;font-size:11px;color:#dceaf4">
+ <summary style="cursor:pointer;color:#a9dce8;font-weight:bold">تنظیم حرکت، دوربین و کنترل موبایل</summary>
+ <label>نوع کنترل <select data-control-mode><option value="auto">خودکار</option><option value="desktop">ماوس و کیبورد / لپ‌تاپ</option><option value="touch">لمسی / موبایل و تبلت</option></select></label>
+ <p data-control-status style="font-size:10px;color:#b3c8d5;margin:5px 0"></p>
+ <button type="button" data-apply-control style="padding:6px 10px;background:#23566a;border:1px solid #82bece;border-radius:5px">اعمال نوع کنترل و بارگذاری دوباره</button>
+ <p style="font-size:10px;color:#b3c8d5">انتخاب ذخیره می‌شود؛ اعمال آن بازی جاری را از ابتدا بارگذاری می‌کند.</p>
+ <label>تکان راه‌رفتن <input data-play="bob" type="range" min="0" max="1" step=".1"></label>
+ <label>لرزش افکت‌ها <input data-play="shake" type="range" min="0" max="1" step=".1"></label>
+ <div class="touch-settings-only">
+ <label>حساسیت نگاه <input data-play="look" type="range" min=".4" max="2" step=".1"></label>
+ <label>حساسیت دوربین <input data-play="ads" type="range" min=".4" max="2" step=".1"></label>
+ <label>حساسیت اسنایپر <input data-play="sniper" type="range" min=".4" max="2" step=".1"></label>
+ <label>اندازهٔ کنترل‌ها <input data-play="touchSize" type="range" min=".75" max="1.35" step=".05"></label>
+ <label>شفافیت کنترل‌ها <input data-play="touchAlpha" type="range" min=".3" max="1" step=".05"></label>
+ <label><span>سقف فریم</span><select data-play="fps"><option value="60">۶۰ فریم</option><option value="30">۳۰ فریم / سبک‌تر</option></select></label>
+ <label><span>دویدن خودکار جوی‌استیک</span><input data-play="autoSprint" type="checkbox"></label>
+ <label><span>نگه‌داشتن دکمهٔ دوربین (به‌جای روشن/خاموش)</span><input data-play="aimHold" type="checkbox"></label>
+ <label><span>کاهش ملایم حساسیت روی دشمن؛ فقط با بات، بدون قفل</span><input data-play="aimAssist" type="checkbox"></label>
+ <button type="button" data-edit-touch style="padding:8px 12px;background:#23566a;border:1px solid #82bece;border-radius:6px;margin-top:7px">جابجایی دکمه‌ها و جوی‌استیک</button>
+ </div>
+</details>
+<div class="audio-mixer" style="padding:10px;background:#102130cc;border:1px solid #ffffff20;border-radius:8px;font-size:11px">
+  <strong style="color:#8fdce7">تنظیم صدای بازی</strong>
+  <label>صدای اصلی <input data-audio="master" type="range" min="0" max="1" step=".05"></label>
+  <label>تیر و افکت‌ها <input data-audio="sfx" type="range" min="0" max="1" step=".05"></label>
+  <label>دستیار صوتی <input data-audio="voice" type="range" min="0" max="1" step=".05"></label>
+  <label>موسیقی <input data-audio="music" type="range" min="0" max="1" step=".02"></label>
+  <label style="display:block;margin:10px 0">گوینده <select data-audio="narrator" style="background:#111827;color:white;border:1px solid #64748b;border-radius:8px;padding:8px"><option value="default">فارسی ۱ — پرانرژی (پیش‌فرض)</option><option value="fa">فارسی ۲ — حماسی</option><option value="elder">فارسی ۳ — فرماندهٔ کهنه‌کار</option><option value="en">English — Commander</option><option value="squad5">آزمایشی — گروه رادیویی فارسی (۴ صدا)</option></select></label><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:5px"><label><input data-audio="radioEnabled" type="checkbox"> گوینده</label><label><input data-audio="musicEnabled" type="checkbox"> موسیقی</label><label><input data-audio="subtitles" type="checkbox"> زیرنویس دستیار</label></div>
+</div>
+        <div class="flex flex-col gap-2.5">
+          <button id="btn-resume" class="origami-btn py-3 bg-amber-500 text-slate-950 font-black cursor-pointer">ادامه نبرد</button>
+          
+          <button id="btn-back-menu" class="origami-btn py-2.5 bg-slate-800 border border-white/15 text-slate-200 font-bold cursor-pointer">بازگشت به منوی اصلی و تغییر جبهه</button>
+        </div>
+      </div>
+    </div>
+    <div id="death-cinematic-overlay" class="fixed inset-0 z-40">
+      <div class="death-caption absolute left-1/2 bottom-[11vh] -translate-x-1/2 text-center w-[min(90vw,560px)]">
+        <div class="font-tech text-[10px] tracking-[.3em] text-orange-300/80">PAPER FALL / LAST FRAME</div>
+        <div class="text-xl font-black text-white mt-1">تا شدن آخرین برگ</div>
+        <div id="death-cinematic-killer" class="text-xs text-slate-300 mt-1">نیروی دشمن</div>
+      </div>
+    </div>
+    <div id="respawn-overlay" class="hidden fixed inset-0 z-45 flex items-center justify-center bg-red-950/45 backdrop-blur-[2px] pointer-events-none">
+      <div class="origami-card px-8 py-5 border-t-4 border-rose-500 text-center">
+        <div class="text-xl font-black text-rose-400">کاغذ زره شما منهدم شد!</div>
+        <div id="respawn-killer" class="text-xs text-slate-300 mt-1">حذف توسط دشمن</div>
+        <div class="mt-3 text-sm text-amber-300 font-bold">تاشو مجدد و بازگشت تا <span id="respawn-timer" class="font-tech text-xl text-white">3</span> ثانیه...</div>
+      </div>
+    </div>
+    <div id="scoreboard-overlay" class="hidden fixed inset-0 z-45 flex items-center justify-center bg-slate-950/65 p-4 pointer-events-none">
+      <div class="origami-card p-5 w-full max-w-2xl border-t-4 border-cyan-400">
+        <div class="flex justify-between items-center mb-3">
+          <h3 id="scoreboard-title" class="text-lg font-black text-white">جدول نبرد</h3>
+          <span id="sb-room-code" class="font-tech text-xs text-cyan-300">ROOM: PAPER-2026</span>
+        </div>
+        <div id="scoreboard-body" class="space-y-1.5 text-xs"></div>
+      </div>
+    </div>
+    <div id="heroes-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/88 p-4">
+      <div class="origami-card w-full max-w-4xl max-h-[88vh] overflow-y-auto border-t-4 border-emerald-400 p-6">
+        <div class="flex items-center justify-between gap-3 mb-1">
+          <div>
+            <div class="font-tech text-[10px] tracking-widest text-emerald-300">COMMAND ROLE BADGES / نشان‌های نقش</div>
+            <h2 class="text-2xl font-black text-white mt-1">نشان‌های فرماندهی ایرانی</h2>
+          </div>
+          <button id="btn-close-heroes" class="origami-btn px-4 py-2 bg-slate-800 border border-white/15 text-sm font-bold text-slate-100 cursor-pointer">بستن</button>
+        </div>
+        <p class="text-xs text-slate-300 mb-4 leading-6">این نام‌ها و نقش‌ها برای نشان‌های داخل بازی‌اند؛ عنوان‌ها، شعارها و نسبت‌دادن نقش، ادعای درجهٔ رسمی یا نقل‌قول واقعی نیست. نشان پایان مسابقه بر اساس عملکرد زمینی، هوایی یا دریایی شما انتخاب می‌شود؛ کارت انتخابی فقط برای پروفایل است.</p>
+        <div id="heroes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-right"></div>
+        <p class="text-[10px] text-slate-500 mt-4">نشان‌ها صرفاً ظاهری‌اند و قدرت سلاح یا سلامت را افزایش نمی‌دهند. انتخاب نام به معنای تأیید سیاسی نیست.</p>
+      </div>
+    </div>
+    <div id="end-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
+      <div class="origami-card p-7 w-full max-w-lg border-t-4 border-amber-400 text-center">
+        <div id="end-badge" class="inline-block px-3 py-1 bg-amber-500/20 text-amber-300 text-xs font-bold mb-2">پایان عملیات ۲۰۲۶</div>
+        <h2 id="end-title" class="text-3xl font-black text-white mb-2">پیروزی تاکتیکی!</h2>
+        <p id="end-summary" class="text-sm text-slate-300 mb-4"></p>
+        <p id="end-voice-caption" hidden dir="auto" style="margin:8px 0 14px;padding:10px;border:1px solid #4c737b;border-radius:7px;background:#102432;color:#d4f3ec;font:12px/1.8 Tahoma,sans-serif" role="status" aria-live="polite"></p>
+        <div id="end-commendation" class="mb-4 border border-amber-400/50 bg-amber-500/10 px-4 py-3 text-right">
+          <div class="text-[10px] font-tech tracking-widest text-amber-300/80">COMMENDATION / تقدیم فرماندهی</div>
+          <div id="end-medal-icon" class="text-3xl my-1 leading-none">★</div>
+          <div id="end-medal-title" class="text-lg font-black text-amber-200">شایسته تقدیر</div>
+          <div id="end-medal-reason" class="text-[11px] text-slate-200 mt-1 leading-5">عملیات ثبت شد.</div>
+        </div>
+        <div id="end-badges" class="flex flex-wrap justify-center gap-1.5 mb-5"></div>
+        <div class="grid grid-cols-3 gap-2 mb-6 text-center">
+          <div class="bg-slate-900/90 p-3 border border-white/10">
+            <div class="text-[11px] text-slate-400">حذف‌ها</div>
+            <div id="end-kills" class="font-tech text-2xl font-bold text-emerald-400">0</div>
+          </div>
+          <div class="bg-slate-900/90 p-3 border border-white/10">
+            <div class="text-[11px] text-slate-400">مرگ‌ها</div>
+            <div id="end-deaths" class="font-tech text-2xl font-bold text-rose-400">0</div>
+          </div>
+          <div class="bg-slate-900/90 p-3 border border-white/10">
+            <div class="text-[11px] text-slate-400">امتیاز کل</div>
+            <div id="end-score" class="font-tech text-2xl font-bold text-amber-400">0</div>
+          </div>
+        </div>
+        <div class="flex gap-3 end-actions">
+          <button id="btn-rematch" class="origami-btn flex-1 py-3 bg-amber-500 text-slate-950 font-black cursor-pointer">نبرد مجدد</button>
+          <button id="btn-end-menu" class="origami-btn px-5 py-3 bg-slate-800 border border-white/15 text-white font-bold cursor-pointer">منوی اصلی</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="assets/js/05.js?v=e2be012b270f"></script>
+<script src="assets/js/06.js?v=d7b5ac40f495"></script>
+<script src="assets/js/07.js?v=eb0e923f1ea5"></script>
+<script src="assets/js/08.js?v=1afb9151b61b"></script>
+<script src="assets/js/09.js?v=31f942277c06"></script>
+<script src="assets/js/10.js?v=fe8df302ef21"></script>
+<script src="assets/js/11.js?v=233e5d5ee84b"></script>
+  <script src="assets/js/12.js?v=6220a5277d31"></script>
+<script src="assets/js/13.js?v=6d1c76f35db8"></script>
+<script src="assets/js/14.js?v=3b8d8a6c8846"></script>
+<script src="assets/js/15.js?v=791d4e444ec7"></script>
+<script src="assets/js/16.js?v=80b736ffba02"></script>
+<script id="field-usability-v3" src="assets/js/17.js?v=16c0229d7095"></script>
+<script id="interface-v4" src="assets/js/18.js?v=272abe89a6f9"></script>
+<script id="field-visual-v5" src="assets/js/19.js?v=b7a6fb9e24c5"></script>
+<script src="assets/js/20.js?v=0a24b18dfe42"></script>
+<script src="assets/js/21.js?v=bbb54c7c6836"></script>
+<script src="assets/js/22.js?v=32ed1032c9f7"></script>
+<script src="assets/js/23.js?v=57802cecdf81"></script>
+<script src="assets/js/24.js?v=c10aea6259bf"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+{
+  "voice_id": "voice-103",
+  "events": 12,
+  "clips": 22,
+  "newThisPass": 10,
+  "alreadyRecordedWithSameVoice": 12,
+  "packageStatus": "Approved by user for final output",
+  "catalog": [
+    {
+      "event": "agm-ready",
+      "variants": [
+        {
+          "id": "support6:agm-ready",
+          "text": "موشک آمادهٔ پرتابه! هدف رو مشخص کنید!",
+          "role": "support",
+          "event": "agm-ready",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        },
+        {
+          "id": "support7:agm-ready",
+          "text": "سامانهٔ موشکی آماده‌ست! هدف رو تعیین کنید!",
+          "role": "support",
+          "event": "agm-ready",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        }
+      ]
+    },
+    {
+      "event": "agm-launch",
+      "variants": [
+        {
+          "id": "support6:agm-launch",
+          "text": "موشک پرتاب شد! تا رسیدن به هدف، هدایت رو نگه دارید!",
+          "role": "support",
+          "event": "agm-launch",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        },
+        {
+          "id": "support7:agm-launch",
+          "text": "شلیک موشک تأیید شد! هدایت رو تا برخورد ادامه بدید!",
+          "role": "support",
+          "event": "agm-launch",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        }
+      ]
+    },
+    {
+      "event": "fpv-ready",
+      "variants": [
+        {
+          "id": "support6:fpv-ready",
+          "text": "پهپاد آمادهٔ پروازه! منتظر فرمان شما هستیم!",
+          "role": "support",
+          "event": "fpv-ready",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        },
+        {
+          "id": "support7:fpv-ready",
+          "text": "پهپاد آمادهٔ پروازه! می‌تونید اعزامش کنید!",
+          "role": "support",
+          "event": "fpv-ready",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        }
+      ]
+    },
+    {
+      "event": "fpv-launch",
+      "variants": [
+        {
+          "id": "support6:fpv-launch",
+          "text": "پهپاد پرواز کرد! هدایت با شماست، هدف رو پیدا کنید!",
+          "role": "support",
+          "event": "fpv-launch",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        },
+        {
+          "id": "support7:fpv-launch",
+          "text": "پهپاد به پرواز دراومد! کنترل پرواز با شماست!",
+          "role": "support",
+          "event": "fpv-launch",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        }
+      ]
+    },
+    {
+      "event": "bomber-ready",
+      "variants": [
+        {
+          "id": "support6:bomber-ready",
+          "text": "بمب‌افکن آمادهٔ اعزامه! هدف رو مشخص کنید!",
+          "role": "support",
+          "event": "bomber-ready",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        },
+        {
+          "id": "support7:bomber-ready",
+          "text": "بمب‌افکن آماده‌ست! منتظر فرمان حمله هستیم!",
+          "role": "support",
+          "event": "bomber-ready",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        }
+      ]
+    },
+    {
+      "event": "bomber",
+      "variants": [
+        {
+          "id": "support6:bomber",
+          "text": "حملهٔ هوایی شروع شد! از محدودهٔ بمباران فاصله بگیرید!",
+          "role": "support",
+          "event": "bomber",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        },
+        {
+          "id": "support7:bomber",
+          "text": "عملیات بمباران آغاز شد! از مسیر حمله فاصله بگیرید!",
+          "role": "support",
+          "event": "bomber",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        }
+      ]
+    },
+    {
+      "event": "swarm-ready",
+      "variants": [
+        {
+          "id": "support6:swarm-ready",
+          "text": "دستهٔ پهپادها آمادهٔ پروازه! منتظر فرمان شما هستیم!",
+          "role": "support",
+          "event": "swarm-ready",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        },
+        {
+          "id": "support7:swarm-ready",
+          "text": "دستهٔ پهپادها آماده‌ست! می‌تونید فرمان پرواز بدید!",
+          "role": "support",
+          "event": "swarm-ready",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        }
+      ]
+    },
+    {
+      "event": "swarm",
+      "variants": [
+        {
+          "id": "support6:swarm",
+          "text": "دستهٔ پهپادها به پرواز دراومد! پشتیبانی هوایی شروع شد!",
+          "role": "support",
+          "event": "swarm",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        },
+        {
+          "id": "support7:swarm",
+          "text": "پرواز دستهٔ پهپادها تأیید شد! پشتیبانی هوایی در حال انجامه!",
+          "role": "support",
+          "event": "swarm",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        }
+      ]
+    },
+    {
+      "event": "jammer",
+      "variants": [
+        {
+          "id": "support6:jammer",
+          "text": "سامانهٔ ضد پهپاد فعال شد! اطراف تجهیزات رو پوشش بدید!",
+          "role": "support",
+          "event": "jammer",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        },
+        {
+          "id": "support7:jammer",
+          "text": "جمر روشن شد! پوشش ضد پهپاد فعاله!",
+          "role": "support",
+          "event": "jammer",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        }
+      ]
+    },
+    {
+      "event": "streak-earned",
+      "variants": [
+        {
+          "id": "support6:streak-earned",
+          "text": "پشتیبانی به دست آوردید! تجهیزات آمادهٔ استفاده‌ست!",
+          "role": "support",
+          "event": "streak-earned",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        }
+      ]
+    },
+    {
+      "event": "uav",
+      "variants": [
+        {
+          "id": "support6:uav",
+          "text": "دیدبان هوایی فعال شد! منطقه رو از بالا بررسی کنید!",
+          "role": "support",
+          "event": "uav",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        },
+        {
+          "id": "support7:uav",
+          "text": "کوادکوپتر دیدبان به پرواز دراومد! منطقه رو بررسی کنید!",
+          "role": "support",
+          "event": "uav",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        }
+      ]
+    },
+    {
+      "event": "uav-ready",
+      "variants": [
+        {
+          "id": "support6:uav-ready",
+          "text": "کوادکوپتر دیدبان آمادهٔ پروازه! منتظر فرمان شما هستیم!",
+          "role": "support",
+          "event": "uav-ready",
+          "intro": false,
+          "voiceIdentity": "voice-103"
+        }
+      ]
+    }
+  ]
+}

@@ -12,3 +12,6 @@ out/
 # Python and OS clutter
 __pycache__/
 .DS_Store
+
+# Portal runtime state; do not publish visitor or admin data.
+portal/data/

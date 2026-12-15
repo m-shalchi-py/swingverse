@@ -1,0 +1,247 @@
+{
+  "rows": [
+    {
+      "kind": "fpv",
+      "pair": [
+        [
+          {
+            "id": "net-test-fpv-0",
+            "kind": "fpv",
+            "faction": "iran",
+            "team": "ally",
+            "target": [
+              20,
+              20,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "net-test-fpv-0",
+            "kind": "fpv",
+            "faction": "iran",
+            "team": "enemy",
+            "target": [
+              20,
+              20,
+              0
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "quad",
+      "pair": [
+        [
+          {
+            "id": "net-test-quad-0",
+            "kind": "quad",
+            "faction": "iran",
+            "team": "ally",
+            "target": [
+              20,
+              20,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "net-test-quad-0",
+            "kind": "quad",
+            "faction": "iran",
+            "team": "enemy",
+            "target": [
+              20,
+              20,
+              0
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "agm",
+      "pair": [
+        [
+          {
+            "id": "net-test-agm-0",
+            "kind": "agm",
+            "faction": "iran",
+            "team": "ally",
+            "target": [
+              20,
+              20,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "net-test-agm-0",
+            "kind": "agm",
+            "faction": "iran",
+            "team": "enemy",
+            "target": [
+              20,
+              20,
+              0
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "swarm",
+      "pair": [
+        [
+          {
+            "id": "net-test-swarm-0",
+            "kind": "swarm",
+            "faction": "iran",
+            "team": "ally",
+            "target": [
+              16,
+              20,
+              0
+            ]
+          },
+          {
+            "id": "net-test-swarm-1",
+            "kind": "swarm",
+            "faction": "iran",
+            "team": "ally",
+            "target": [
+              20,
+              20,
+              0
+            ]
+          },
+          {
+            "id": "net-test-swarm-2",
+            "kind": "swarm",
+            "faction": "iran",
+            "team": "ally",
+            "target": [
+              24,
+              20,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "net-test-swarm-0",
+            "kind": "swarm",
+            "faction": "iran",
+            "team": "enemy",
+            "target": [
+              16,
+              20,
+              0
+            ]
+          },
+          {
+            "id": "net-test-swarm-1",
+            "kind": "swarm",
+            "faction": "iran",
+            "team": "enemy",
+            "target": [
+              20,
+              20,
+              0
+            ]
+          },
+          {
+            "id": "net-test-swarm-2",
+            "kind": "swarm",
+            "faction": "iran",
+            "team": "enemy",
+            "target": [
+              24,
+              20,
+              0
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "bomber",
+      "pair": [
+        [
+          {
+            "id": "net-test-bomber-0",
+            "kind": "bomber",
+            "faction": "iran",
+            "team": "ally",
+            "target": [
+              20,
+              20,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "net-test-bomber-0",
+            "kind": "bomber",
+            "faction": "iran",
+            "team": "enemy",
+            "target": [
+              20,
+              20,
+              0
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "jammer",
+      "pair": [
+        [],
+        []
+      ]
+    },
+    {
+      "kind": "grenade",
+      "pair": [
+        [
+          {
+            "id": "net-test-grenade-0",
+            "kind": "grenade",
+            "faction": "iran",
+            "team": "ally",
+            "target": [
+              20,
+              20,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "id": "net-test-grenade-0",
+            "kind": "grenade",
+            "faction": "iran",
+            "team": "enemy",
+            "target": [
+              20,
+              20,
+              0
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "rejected": {
+    "spoof": false,
+    "old": false
+  },
+  "guestInterception": true,
+  "errors": []
+}

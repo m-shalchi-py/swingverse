@@ -1,0 +1,275 @@
+{
+  "first": [
+    {
+      "faction": "iran",
+      "zones": [
+        {
+          "id": "A",
+          "owner": "iran",
+          "capture": "usa",
+          "progress": 37,
+          "contested": false,
+          "border": "rgb(16, 185, 129)"
+        },
+        {
+          "id": "B",
+          "owner": "usa",
+          "capture": null,
+          "progress": 0,
+          "contested": true,
+          "border": "rgb(239, 68, 68)"
+        },
+        {
+          "id": "C",
+          "owner": "usa",
+          "capture": null,
+          "progress": 0,
+          "contested": false,
+          "border": "rgb(239, 68, 68)"
+        }
+      ],
+      "bots": [
+        {
+          "f": "iran",
+          "hp": 100,
+          "arch": "tactical",
+          "speed": 1,
+          "view": 66
+        },
+        {
+          "f": "iran",
+          "hp": 100,
+          "arch": "tactical",
+          "speed": 1,
+          "view": 66
+        },
+        {
+          "f": "iran",
+          "hp": 100,
+          "arch": "tactical",
+          "speed": 1,
+          "view": 66
+        },
+        {
+          "f": "usa",
+          "hp": 100,
+          "arch": "tactical",
+          "speed": 1,
+          "view": 66
+        },
+        {
+          "f": "usa",
+          "hp": 100,
+          "arch": "tactical",
+          "speed": 1,
+          "view": 66
+        },
+        {
+          "f": "usa",
+          "hp": 100,
+          "arch": "tactical",
+          "speed": 1,
+          "view": 66
+        }
+      ]
+    },
+    {
+      "faction": "usa",
+      "zones": [
+        {
+          "id": "A",
+          "owner": "iran",
+          "capture": "usa",
+          "progress": 37,
+          "contested": false,
+          "border": "rgb(239, 68, 68)"
+        },
+        {
+          "id": "B",
+          "owner": "usa",
+          "capture": null,
+          "progress": 0,
+          "contested": true,
+          "border": "rgb(16, 185, 129)"
+        },
+        {
+          "id": "C",
+          "owner": "usa",
+          "capture": null,
+          "progress": 0,
+          "contested": false,
+          "border": "rgb(16, 185, 129)"
+        }
+      ],
+      "bots": [
+        {
+          "f": "iran",
+          "hp": 100,
+          "arch": "tactical",
+          "speed": 1,
+          "view": 66
+        },
+        {
+          "f": "iran",
+          "hp": 100,
+          "arch": "tactical",
+          "speed": 1,
+          "view": 66
+        },
+        {
+          "f": "iran",
+          "hp": 100,
+          "arch": "tactical",
+          "speed": 1,
+          "view": 66
+        },
+        {
+          "f": "usa",
+          "hp": 100,
+          "arch": "tactical",
+          "speed": 1,
+          "view": 66
+        },
+        {
+          "f": "usa",
+          "hp": 100,
+          "arch": "tactical",
+          "speed": 1,
+          "view": 66
+        },
+        {
+          "f": "usa",
+          "hp": 100,
+          "arch": "tactical",
+          "speed": 1,
+          "view": 66
+        }
+      ]
+    }
+  ],
+  "allIran": {
+    "faction": "usa",
+    "zones": [
+      {
+        "id": "A",
+        "owner": "iran",
+        "capture": "usa",
+        "progress": 37,
+        "contested": false,
+        "border": "rgb(239, 68, 68)"
+      },
+      {
+        "id": "B",
+        "owner": "iran",
+        "capture": null,
+        "progress": 0,
+        "contested": true,
+        "border": "rgb(239, 68, 68)"
+      },
+      {
+        "id": "C",
+        "owner": "iran",
+        "capture": null,
+        "progress": 0,
+        "contested": false,
+        "border": "rgb(239, 68, 68)"
+      }
+    ],
+    "bots": [
+      {
+        "f": "iran",
+        "hp": 100,
+        "arch": "tactical",
+        "speed": 1,
+        "view": 66
+      },
+      {
+        "f": "iran",
+        "hp": 100,
+        "arch": "tactical",
+        "speed": 1,
+        "view": 66
+      },
+      {
+        "f": "iran",
+        "hp": 100,
+        "arch": "tactical",
+        "speed": 1,
+        "view": 66
+      },
+      {
+        "f": "usa",
+        "hp": 100,
+        "arch": "tactical",
+        "speed": 1,
+        "view": 66
+      },
+      {
+        "f": "usa",
+        "hp": 100,
+        "arch": "tactical",
+        "speed": 1,
+        "view": 66
+      },
+      {
+        "f": "usa",
+        "hp": 100,
+        "arch": "tactical",
+        "speed": 1,
+        "view": 66
+      }
+    ]
+  },
+  "noGuestCapture": {
+    "before": [
+      [
+        "enemy",
+        37,
+        false
+      ],
+      [
+        "ally",
+        0,
+        true
+      ],
+      [
+        "ally",
+        0,
+        false
+      ]
+    ],
+    "after": [
+      [
+        "enemy",
+        37,
+        false
+      ],
+      [
+        "ally",
+        0,
+        true
+      ],
+      [
+        "ally",
+        0,
+        false
+      ]
+    ]
+  },
+  "rejected": {
+    "round": false,
+    "spoof": false,
+    "stale": false
+  },
+  "requests": [
+    {
+      "page": "guest",
+      "url": "http://127.0.0.1:3000/games/origami-ops/assets/audio/honors-fanfare-usa.js"
+    },
+    {
+      "page": "host",
+      "url": "http://127.0.0.1:3000/games/origami-ops/victory.mp3?v=uploaded-20261123"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,7 @@
+
+#hitmarker.kill.show{transform:translate(-50%,-50%) scale(1.55);filter:drop-shadow(0 0 5px rgba(239,68,68,.95)) drop-shadow(0 0 2px #000)}
+#hitmarker[data-kind="head"].show{transform:translate(-50%,-50%) scale(1.3);filter:drop-shadow(0 0 5px rgba(245,158,11,.95)) drop-shadow(0 0 2px #000)}
+#hitmarker[data-kind="head"].kill.show{transform:translate(-50%,-50%) scale(1.7)}
+#hud-ammo[data-state="low"]{color:#fbbf24;text-shadow:0 0 8px rgba(251,191,36,.55)}#hud-ammo[data-state="empty"],#hud-reserve[data-state="empty"],#hud-hp-num[data-state="low"]{color:#fb7185;text-shadow:0 0 8px rgba(251,113,133,.6)}#hud-ammo[data-state="empty"]{animation:ammoEmptyPulse .7s ease-in-out infinite alternate}@keyframes ammoEmptyPulse{from{opacity:1}to{opacity:.55}}@media(prefers-reduced-motion:reduce){#hud-ammo[data-state="empty"]{animation:none}}
+#hitmarker[data-kind="armor"] line,#hitmarker[data-kind="metal"] line{stroke-dasharray:5 3;stroke-width:3.4}
+#hitmarker[data-kind="armor"].show,#hitmarker[data-kind="metal"].show{filter:drop-shadow(0 0 4px rgba(147,197,253,.95)) drop-shadow(0 0 2px #000)}

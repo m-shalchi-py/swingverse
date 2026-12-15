@@ -1,0 +1,5 @@
+Three.js MIT; Tailwind CSS MIT; ws MIT (vendor/ws/LICENSE). Fonts: Chakra Petch and Vazirmatn, SIL Open Font License. License comments are retained in source files.
+Gunshots: The Free Firearm Sound Library, CC0. https://opengameart.org/content/the-free-firearm-sound-library
+Rotor: LudwigMueller, CC0. https://freesound.org/people/LudwigMueller/sounds/329524/
+Music: original synthesized cinematic composition. Speech: synthesized dialogue.
+IranSeda march is not included and is not represented as CC0.
