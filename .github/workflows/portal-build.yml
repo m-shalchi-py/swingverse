@@ -75,7 +75,7 @@ jobs:
       - name: Browser smoke test
         run: |
           if ! node scripts/portal-smoke.mjs > /tmp/smoke.log 2>&1; then
-            tail -15 /tmp/smoke.log | while IFS= read -r line; do echo "::error::$line"; done
+            head -10 /tmp/smoke.log | while IFS= read -r line; do echo "::error::$line"; done
             exit 1
           fi
           echo "::notice::Browser smoke test passed"
