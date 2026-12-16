@@ -108,10 +108,12 @@ float sunlit(vec3 wp, vec3 worldNormal) {
 }
 `
 
+export const shadowScale=(low,ultra)=>ultra ? .25 : low ? .5 : 1
+
 function makeMap(ctx, name, nx, ny, type=T.UnsignedIntType) {
   const {renderer,u}=ctx
   const limit=renderer.capabilities.maxTextureSize
-  const factor=Math.min(ctx.low ? .5 : 1,limit/nx,limit/ny)
+  const factor=Math.min(shadowScale(ctx.low,ctx.quality?.ultra),limit/nx,limit/ny)
   nx=Math.floor(nx*factor)
   ny=Math.floor(ny*factor)
   const depthTexture=new T.DepthTexture(nx,ny,type)

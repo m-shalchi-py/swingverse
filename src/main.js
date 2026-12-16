@@ -249,6 +249,8 @@ function realtime(ctx,game,wardrobe){
     if(lost)return
     requestAnimationFrame(paint)
     if(document.hidden)return
+    // Ultra draws at most 30 fps; elapsed time still drives the fixed physics ticks.
+    if(quality.ultra&&!refresh&&!resize&&now-prev<1000/30)return
     // A queued callback may predate a reset or resume.
     now=Math.max(now,prev)
     const elapsed=(now-prev)*.001

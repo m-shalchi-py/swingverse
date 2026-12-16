@@ -20,12 +20,15 @@ function below(a,v){
 // Accumulate shop fronts, platform lamps, and sign light in one volume.
 // A trilinear sample gives a continuous pool even while the individual
 // lamps are out of view, or have fallen under a pixel across the street.
+export function radianceSize(limit,low,ultra=false){
+  return ultra?[Math.min(limit,96),Math.min(limit,120),12]:
+    [Math.min(limit,low?192:304),Math.min(limit,low?240:384),low?20:29]
+}
+
 export function radiance(ctx){
   const gl=ctx.renderer.getContext()
   const limit=gl.getParameter(gl.MAX_3D_TEXTURE_SIZE)
-  const w=Math.min(limit,ctx.low?192:304)
-  const h=Math.min(limit,ctx.low?240:384)
-  const d=ctx.low?20:29
+  const [w,h,d]=radianceSize(limit,ctx.low,ctx.quality?.ultra)
   const map=new Data3DTexture(new Uint8Array(4*w*h*d),w,h,d)
   map.name='Shop light'
   map.magFilter=map.minFilter=LinearFilter

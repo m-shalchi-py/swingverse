@@ -78,11 +78,13 @@ export function graphics(params,proof,{capPhoneHigh=false}={}){
   const light=createQuality({tier:'low'})
   const recoveryLimit=step>=2?light.budget.most*guard.shrink:
     capPhoneHigh&&coarse?light.budget.most:Infinity
-  const profileLimit=profile==='ultra'?260000:profile==='lite'?650000:Infinity
+  const profileLimit=profile==='ultra'?160000:profile==='lite'?650000:Infinity
   const maximum=Math.min(recoveryLimit,profileLimit)
   const limit=proof||!Number.isFinite(maximum)?undefined:
     {most:maximum,samples:profile?0:light.samples}
   const quality=createQuality({tier:low?'low':'high',mode,pin,hold,limit})
+  // Startup-only resources follow this flag, even if the pause-menu mode changes.
+  quality.ultra=profile==='ultra'
 
   // The mark for this load. A load already as light as step 1 counts as one,
   // so a kill there goes straight to step 2.

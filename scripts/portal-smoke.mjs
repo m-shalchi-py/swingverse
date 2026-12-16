@@ -24,6 +24,12 @@ try {
   const frame=page.frameLocator('#gframe')
   await frame.locator('#portal-quality').waitFor({timeout:30000})
   assert.equal(await frame.locator('input[name="profile"]').count(),5)
+  const font = await frame.locator('#portal-quality').evaluate(async el => {
+    await document.fonts.load('16px BarkhatVazir')
+    return {family:getComputedStyle(el).fontFamily, loaded:document.fonts.check('16px BarkhatVazir')}
+  })
+  assert.match(font.family,/BarkhatVazir/)
+  assert(font.loaded,'Portal font failed to load')
   assert.equal(requests.filter(p=>p.includes('/games/swingverse/scene/') || /\/games\/swingverse\/assets\/.*\.js$/.test(p)).length,0,'Game loaded before the selection')
   await frame.locator('input[value="ultra"]').check()
   await frame.locator('#pq-form button').click()
@@ -34,7 +40,13 @@ try {
   const message=await frame.locator('#dawn-message').textContent()
   assert(!failed,'Game failed: '+message+'; '+errors.join('; '))
   assert.equal(await frame.locator('#dawn-progress').getAttribute('aria-valuenow'),'100')
-  console.log('Portal game loaded successfully in Chromium')
+  await frame.locator('#scene').click({position:{x:100,y:100},timeout:30000})
+  await page.keyboard.down('w')
+  await page.waitForTimeout(5000)
+  await page.keyboard.up('w')
+  assert.equal(await frame.locator('#dawn.error').count(),0,'Game crashed after movement')
+  assert.equal(errors.length,0,'Browser errors: '+errors.join('; '))
+  console.log('Portal font loaded and ultra game survived movement in Chromium')
 } finally {
   await browser?.close()
   server.kill()

@@ -42,7 +42,8 @@ const value=value=>({value})
 
 export function film(ctx){
   const {renderer:r,scene,camera,u,low}=ctx
-  const half=r.extensions.has('EXT_color_buffer_float')
+  // Byte buffers use half the colour memory of half-float buffers.
+  const half=!ctx.quality?.ultra&&r.extensions.has('EXT_color_buffer_float')
   const type=half?T.HalfFloatType:T.UnsignedByteType
   const test=typeof __CAPTURE__!=='undefined'&&__CAPTURE__&&new URLSearchParams(location.search)
   const samples=low||test&&test.has('single')?0:Math.min(test&&test.has('two')?2:4,r.capabilities.maxSamples)
@@ -52,7 +53,7 @@ export function film(ctx){
   const rays=new T.WebGLRenderTarget(1,1,{depthBuffer:false,count:2})
   const lens={...u,depths:value(hdr.depthTexture),nearZ:value(camera.near),farZ:value(camera.far),
     invProj:value(camera.projectionMatrixInverse),world:value(camera.matrixWorld)}
-  const scatter=new T.ShaderMaterial({vertexShader:quad,defines:{SOLAR_SHAFT_TAPS:low?7:14,LIGHT_SAMPLES:low?5:10,
+  const scatter=new T.ShaderMaterial({vertexShader:quad,defines:{SOLAR_SHAFT_TAPS:ctx.quality?.ultra?4:low?7:14,LIGHT_SAMPLES:ctx.quality?.ultra?3:low?5:10,
     LIGHT_ORIGIN:'vec2(12.,84.)','PLAN(q)':'.5+(q)*(1./5600.)'},
     fragmentShader:dust.replace('/* shadows */',()=>shadowCode),
     depthTest:false,depthWrite:false,uniforms:{...lens,streetLight:streetLight()}})
