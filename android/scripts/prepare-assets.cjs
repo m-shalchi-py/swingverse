@@ -13,7 +13,7 @@ for (const name of ['index.html','site.config.js','games.js','css','js','fonts',
   if (fs.existsSync(p)) fs.cpSync(p,path.join(out,name),{recursive:true});
 }
 // Only games marked for phones are bundled. Desktop-only entries remain in the catalogue.
-for (const id of ['hormuz-sentinel','uno-game','russian-roulette','origami-ops','_template']) {
+for (const id of ['hormuz-sentinel','air-defense','drone-warfare','uno-game','russian-roulette','origami-ops','_template']) {
   const from=path.join(source,'games',id);
   if (!fs.existsSync(from)) throw Error('Missing mobile game: '+id);
   fs.cpSync(from,path.join(out,'games',id),{recursive:true});
@@ -50,6 +50,18 @@ if ((sdk.match(/openSocket\(/g)||[]).length !== 3) throw Error('Relay socket hoo
 fs.writeFileSync(sdkFile,sdk);
 const gameFile = path.join(out,'games.js');
 let gameData=fs.readFileSync(gameFile,'utf8');
+// Audit: both games have explicit touch UI in the actual bundled source.
+for (const id of ['air-defense','drone-warfare']) {
+  const game=path.join(source,'games',id,'index.html');
+  const html=fs.readFileSync(game,'utf8');
+  if (!(id==='air-defense' ? html.includes('id="touch-controls"') : html.includes('touchControls'))) throw Error('Expected mobile controls missing: '+id);
+  const pos=gameData.indexOf('"id": "'+id+'"'), end=gameData.indexOf('\n  },',pos);
+  if(pos<0 || end<0) throw Error('Game metadata not found: '+id);
+  const entry=gameData.slice(pos,end);
+  const amended=entry.replace(/("platforms"\s*:\s*\[\s*"desktop")\s*(\])/, '$1, "mobile"$2');
+  if(amended===entry) throw Error('Platform metadata changed: '+id);
+  gameData=gameData.slice(0,pos)+amended+gameData.slice(end);
+}
 // Swingverse requires encrypted POST delivery by its server. Do not substitute
 // its missing scene with a placeholder or distribute the third-party model raw.
 // A built distribution may be added only once local secure delivery is ready.

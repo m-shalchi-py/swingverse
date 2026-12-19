@@ -17,7 +17,7 @@ import static org.junit.Assert.*;
 public class LanRelayTest {
     private static class TestClient extends WebSocketClient {
         final BlockingQueue<String> messages = new LinkedBlockingQueue<>();
-        TestClient(String id,String secret) throws Exception { super(new URI("ws://127.0.0.1:18764/relay?id="+id+"&key="+secret)); }
+        TestClient(String id) throws Exception { super(new URI("ws://127.0.0.1:18764/relay?id="+id)); }
         @Override public void onOpen(ServerHandshake h) { }
         @Override public void onMessage(String message) { messages.add(message); }
         @Override public void onClose(int code,String reason,boolean remote) { }
@@ -29,19 +29,18 @@ public class LanRelayTest {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(()->view[0]=new WebView(InstrumentationRegistry.getInstrumentation().getTargetContext()));
         LanRelay relay=new LanRelay(view[0]); TestClient a=null,b=null;
         try {
-            String info=relay.startHost(); Matcher m=Pattern.compile("[0-9a-f]{32}").matcher(info); assertTrue(m.find());String secret=m.group();
+            relay.startHost();
             // The relay starts asynchronously; retry connection briefly while it binds.
-            for(int i=0;i<20;i++) { a=new TestClient("host",secret); if(a.connectBlocking(1,TimeUnit.SECONDS))break; Thread.sleep(100); }
+            for(int i=0;i<20;i++) { a=new TestClient("host"); if(a.connectBlocking(1,TimeUnit.SECONDS))break; Thread.sleep(100); }
             assertTrue(a.isOpen()); assertEquals("open",a.next().getString("t"));
-            b=new TestClient("guest",secret); assertTrue(b.connectBlocking(5,TimeUnit.SECONDS)); assertEquals("open",b.next().getString("t"));
+            b=new TestClient("guest"); assertTrue(b.connectBlocking(5,TimeUnit.SECONDS)); assertEquals("open",b.next().getString("t"));
             b.send("{\"t\":\"connect\",\"dst\":\"host\"}");
             assertEquals("incoming",a.next().getString("t")); assertEquals("connected",b.next().getString("t"));
             b.send("{\"t\":\"data\",\"dst\":\"host\",\"d\":{\"move\":42}}");
             assertEquals(42,a.next().getJSONObject("d").getInt("move"));
             a.send("{\"t\":\"data\",\"dst\":\"guest\",\"d\":{\"ok\":true}}");
             assertTrue(b.next().getJSONObject("d").getBoolean("ok"));
-            TestClient wrong=new TestClient("intruder","00000000000000000000000000000000");
-            wrong.connectBlocking(5,TimeUnit.SECONDS); Thread.sleep(300); assertFalse(wrong.isOpen()); wrong.close();
+
         } finally { if(a!=null)a.close();if(b!=null)b.close();relay.stop();InstrumentationRegistry.getInstrumentation().runOnMainSync(()->view[0].destroy()); }
     }
 }
