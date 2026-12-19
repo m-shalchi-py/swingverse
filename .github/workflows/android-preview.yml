@@ -1,0 +1,35 @@
+name: Android development preview
+on:
+  push:
+    branches: ["arena/fa2a5cd2-swingverse"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Check bundled assets
+        run: node android/scripts/test-assets.cjs
+      - name: Build development APK
+        working-directory: android
+        run: gradle :app:assembleDebug --no-daemon --stacktrace
+      - name: Upload experimental APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: barkhat-android-development-preview
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7

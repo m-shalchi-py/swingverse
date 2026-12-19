@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const cp=require('node:child_process');
+const out=path.resolve(__dirname,'../app/build/testAssets');
+cp.execFileSync(process.execPath,[path.join(__dirname,'prepare-assets.cjs'),out]);
+for(const id of ['hormuz-sentinel','uno-game','russian-roulette','origami-ops']) assert(fs.existsSync(path.join(out,'games',id,'index.html')),id);
+assert(!fs.existsSync(path.join(out,'games','tankonline')));
+assert(!fs.existsSync(path.join(out,'games','swingverse')));
+const sdk=fs.readFileSync(path.join(out,'sdk/relay-peer.js'),'utf8');
+assert.equal((sdk.match(/wss:\/\/barkhat\.ggff\.net\/relay\?id=/g)||[]).length,2);
+const js=fs.readFileSync(path.join(out,'js/main.js'),'utf8');
+assert(js.includes('برای کامپیوتر؛ در سایت باز کنید'));
+assert(js.includes('نسخهٔ آفلاین سوینگ‌ورس هنوز آماده نیست'));
+cp.execFileSync(process.execPath,['--check',path.join(out,'js/main.js')]);
+console.log('Android asset preparation checks passed');

@@ -1,0 +1,57 @@
+// Build a separate copy. Never rewrite the deployed web portal.
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '../..');
+const out = path.resolve(process.argv[2] || '');
+if (!process.argv[2] || !out.startsWith(path.join(root, 'android') + path.sep)) throw Error('Output must be inside android/');
+const source = path.join(root, 'portal/public');
+fs.rmSync(out, {recursive:true, force:true});
+fs.mkdirSync(out, {recursive:true});
+// Preserve root-relative asset URLs by putting the portal at the origin root.
+for (const name of ['index.html','site.config.js','games.js','css','js','fonts','covers','sdk','licenses']) {
+  const p = path.join(source,name);
+  if (fs.existsSync(p)) fs.cpSync(p,path.join(out,name),{recursive:true});
+}
+// Only games marked for phones are bundled. Desktop-only entries remain in the catalogue.
+for (const id of ['hormuz-sentinel','uno-game','russian-roulette','origami-ops','_template']) {
+  const from=path.join(source,'games',id);
+  if (!fs.existsSync(from)) throw Error('Missing mobile game: '+id);
+  fs.cpSync(from,path.join(out,'games',id),{recursive:true});
+}
+// UNO and other users of this SDK use the portal's existing WebSocket relay.
+const sdkFile=path.join(out,'sdk/relay-peer.js');
+let sdk=fs.readFileSync(sdkFile,'utf8');
+const marker='proto + "//" + location.host + "/relay?id="';
+if (sdk.split(marker).length !== 3) throw Error('Unexpected relay URL format');
+sdk=sdk.split(marker).join('"wss://barkhat.ggff.net/relay?id="');
+fs.writeFileSync(sdkFile,sdk);
+const gameFile = path.join(out,'games.js');
+let gameData=fs.readFileSync(gameFile,'utf8');
+// Swingverse requires encrypted POST delivery by its server. Do not substitute
+// its missing scene with a placeholder or distribute the third-party model raw.
+// A built distribution may be added only once local secure delivery is ready.
+fs.writeFileSync(gameFile,gameData);
+const js = path.join(out,'js/main.js');
+let main=fs.readFileSync(js,'utf8');
+const old='function launch(id) { location.hash = "#/play/" + id; }';
+const replacement=`function launch(id) {
+  const g = byId(id);
+  if (g && !g.platforms.includes("mobile")) {
+    if (confirm("این بازی مخصوص کامپیوتر است. سایت برخط بازی باز شود؟")) location.href = "https://barkhat.ggff.net/#/play/" + encodeURIComponent(id);
+    return;
+  }
+  if (id === "swingverse") { toast("نسخهٔ آفلاین سوینگ‌ورس هنوز آماده نیست."); return; }
+  location.hash = "#/play/" + id;
+}`;
+if (!main.includes(old)) throw Error('Portal launch hook changed');
+main=main.replace(old,replacement);
+// Deep links and browser history must obey the same mobile-only policy.
+const routeOld='if (g && g.status === "live") showPlayer(g);';
+const routeNew='if (g && g.status === "live" && g.platforms.includes("mobile") && g.id !== "swingverse") showPlayer(g);';
+if (!main.includes(routeOld)) throw Error('Portal route hook changed');
+main=main.replace(routeOld,routeNew);
+const meta = '<span class="card__meta">${pi(g)}${L[g.players]}</span>';
+if (!main.includes(meta)) throw Error('Portal card markup changed');
+main=main.replace(meta, meta + '${!g.platforms.includes("mobile") ? `<p>برای کامپیوتر؛ در سایت باز کنید</p>` : ""}');
+fs.writeFileSync(js,main);
+console.log('Staged Android portal:',out);
