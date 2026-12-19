@@ -8,7 +8,7 @@ permissions:
 jobs:
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,10 +38,31 @@ jobs:
           arch: x86_64
           disable-animations: true
           script: cd android && gradle :app:connectedDebugAndroidTest --no-daemon
+      - name: Test APK installation on modern Android
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -W -n ir.barkhat.games/.MainActivity
+      - name: Verify APK signature and record checksum
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          "$TOOLS/apksigner" verify --verbose --print-certs "$APK"
+          "$TOOLS/aapt" dump badging "$APK" | head -5
+          mkdir -p android/release-check
+          cp "$APK" android/release-check/barkhat-preview.apk
+          sha256sum android/release-check/barkhat-preview.apk | tee android/release-check/SHA256.txt
+          echo "::notice::$(cat android/release-check/SHA256.txt)"
+          echo "::notice::APK bytes: $(stat -c %s "$APK")"
       - name: Upload experimental APK
         uses: actions/upload-artifact@v4
         with:
           name: barkhat-android-development-preview
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/release-check/
           if-no-files-found: error
           retention-days: 7
