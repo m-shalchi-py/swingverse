@@ -31,7 +31,7 @@ public final class LanRelay {
             for (InetAddress a : Collections.list(n.getInetAddresses()))
                 if (a instanceof Inet4Address && a.isSiteLocalAddress()) addresses.add(a.getHostAddress());
         }
-        return "نشانی میزبان: " + (addresses.isEmpty()?"پیدا نشد؛ هات‌اسپات را روشن کنید":String.join(" یا ",addresses)) + "\nرمز اتصال: " + token;
+        return "نشانی میزبان: " + (addresses.isEmpty()?"پیدا نشد؛ هات‌اسپات را روشن کنید":android.text.TextUtils.join(" یا ",addresses)) + "\nرمز اتصال: " + token;
     }
     synchronized void join(String address, String secret) {
         String[] octets = address.trim().split("\\.");
