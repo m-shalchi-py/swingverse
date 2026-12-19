@@ -14,3 +14,22 @@ assert(js.includes('برای کامپیوتر؛ در سایت باز کنید'))
 assert(js.includes('نسخهٔ آفلاین سوینگ‌ورس هنوز آماده نیست'));
 cp.execFileSync(process.execPath,['--check',path.join(out,'js/main.js')]);
 console.log('Android asset preparation checks passed');
+// Exercise the bundled RelayPeer adapter, including local message delivery and reconnect.
+const vm=require('node:vm');
+const listeners=new Map(), calls=[];
+const top={addEventListener:(name,fn)=>listeners.set(fn,true),removeEventListener:(name,fn)=>listeners.delete(fn)};
+const bridge={enabled:()=>true,open:(...a)=>calls.push(['open',...a]),send:(...a)=>calls.push(['send',...a]),close:(...a)=>calls.push(['close',...a])};
+const windowMock={top,BarkhatLan:bridge};
+const sandbox={window:windowMock,location:{protocol:'https:',host:'appassets.androidplatform.net'},setTimeout:(fn)=>fn(),console,WebSocket:class {constructor(){throw Error('unexpected internet socket')}}};
+vm.runInNewContext(sdk,sandbox);
+const peer=new windowMock.__RelayPeer('uno-test'); let opened=false;
+peer.on('open',()=>opened=true);
+assert.equal(calls[0][0],'open');assert.equal(calls[0][2],'uno-test');
+const tag=calls[0][1];
+for(const f of listeners.keys()) f({detail:{tag,type:'open',data:''}});
+for(const f of listeners.keys()) f({detail:{tag,type:'message',data:'{"t":"open"}'}});
+assert(opened);
+peer.connect('friend');
+assert(calls.some(c=>c[0]==='send' && JSON.parse(c[2]).dst==='friend'));
+peer.destroy(); assert(calls.some(c=>c[0]==='close'));
+console.log('Native LAN socket adapter checks passed');

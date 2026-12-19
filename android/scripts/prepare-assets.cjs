@@ -24,6 +24,29 @@ let sdk=fs.readFileSync(sdkFile,'utf8');
 const marker='proto + "//" + location.host + "/relay?id="';
 if (sdk.split(marker).length !== 3) throw Error('Unexpected relay URL format');
 sdk=sdk.split(marker).join('"wss://barkhat.ggff.net/relay?id="');
+// The WebView is a secure origin: local cleartext WebSockets go through the
+// narrow native bridge, never through mixed-content access in the page.
+const socketAdapter = `
+  function LocalSocket(id) {
+    var self=this; this.readyState=0; this.bufferedAmount=0;
+    this.tag=Math.random().toString(36).slice(2)+Date.now().toString(36);
+    this.listener=function(e){var d=e.detail;if(!d || d.tag!==self.tag)return;
+      if(d.type==='open'){self.readyState=1;if(self.onopen)self.onopen({});}
+      if(d.type==='message' && self.onmessage)self.onmessage({data:d.data});
+      if(d.type==='error' && self.onerror)self.onerror({});
+      if(d.type==='close'){self.readyState=3;window.top.removeEventListener('barkhat-lan',self.listener);if(self.onclose)self.onclose({});}
+    };
+    window.top.addEventListener('barkhat-lan',this.listener);
+    window.BarkhatLan.open(this.tag,id);
+  }
+  LocalSocket.prototype.send=function(s){window.BarkhatLan.send(this.tag,s);};
+  LocalSocket.prototype.close=function(){window.BarkhatLan.close(this.tag);};
+  function openSocket(url,id){return window.BarkhatLan && window.BarkhatLan.enabled() ? new LocalSocket(id) : new WebSocket(url);}
+`;
+sdk=sdk.replace('  function Emitter() {', socketAdapter+'\n  function Emitter() {');
+sdk=sdk.replace('try { ws = new WebSocket(url); }', 'try { ws = openSocket(url, id); }');
+sdk=sdk.replace('new WebSocket("wss://barkhat.ggff.net/relay?id=" + encodeURIComponent(this.id))', 'openSocket("wss://barkhat.ggff.net/relay?id=" + encodeURIComponent(this.id), this.id)');
+if ((sdk.match(/openSocket\(/g)||[]).length !== 3) throw Error('Relay socket hooks changed');
 fs.writeFileSync(sdkFile,sdk);
 const gameFile = path.join(out,'games.js');
 let gameData=fs.readFileSync(gameFile,'utf8');
