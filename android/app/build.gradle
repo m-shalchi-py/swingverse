@@ -1,11 +1,14 @@
 plugins { id 'com.android.application' }
 
+def legacyAndroid = providers.gradleProperty('legacyAndroid').map { it == 'true' }.getOrElse(false)
+
 android {
     namespace 'ir.barkhat.games'
     compileSdk 35
     defaultConfig {
-        applicationId 'ir.barkhat.games'
-        minSdk 23
+        applicationId legacyAndroid ? 'ir.barkhat.games.legacy' : 'ir.barkhat.games'
+        minSdk legacyAndroid ? 21 : 23
+        resValue 'string', 'app_name', legacyAndroid ? 'برخط بازی - اندروید ۵' : 'برخط بازی'
         targetSdk 35
         versionCode 1
         versionName '0.1.0'

@@ -59,6 +59,27 @@ jobs:
           sha256sum android/release-check/barkhat-preview.apk | tee android/release-check/SHA256.txt
           echo "::notice::$(cat android/release-check/SHA256.txt)"
           echo "::notice::APK bytes: $(stat -c %s "$APK")"
+      - name: Build separate Android 5 preview
+        working-directory: android
+        run: |
+          gradle :app:assembleDebug -PlegacyAndroid=true --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk release-check/barkhat-android5-preview.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose release-check/barkhat-android5-preview.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging release-check/barkhat-android5-preview.apk | head -5
+          sha256sum release-check/barkhat-android5-preview.apk >> release-check/SHA256.txt
+          echo "::notice::Android 5 APK bytes: $(stat -c %s release-check/barkhat-android5-preview.apk)"
+      - name: Test installation and startup on Android 5
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 21
+          arch: x86
+          disable-animations: true
+          script: |
+            adb install -r android/release-check/barkhat-android5-preview.apk
+            adb shell am start -W -n ir.barkhat.games.legacy/ir.barkhat.games.MainActivity | tee /tmp/launch.txt
+            if grep -E 'Error:|Exception|Status: (error|timeout)' /tmp/launch.txt; then exit 1; fi
+            sleep 5
+            adb shell pidof ir.barkhat.games.legacy || adb shell 'ps | grep ir.barkhat.games.legacy'
       - name: Upload experimental APK
         uses: actions/upload-artifact@v4
         with:
