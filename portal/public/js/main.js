@@ -73,7 +73,7 @@ function renderHero() {
   if (!feat.length) return el.remove();
   const words = t => t.split(" ").map((w, i) => `<span class="w" style="--i:${i}"><span>${w}</span></span>`).join(" "); // فقط بر اساس کلمه، حروف فارسی جدا نمی‌شوند
   el.innerHTML = feat.map((g, i) => `<div class="slide${i ? "" : " on"}" style="--a:${g.accent}"${i ? "" : ' data-warm="1"'}><div class="slide__bg">${cover(g, true)}</div>
-    <div class="slide__body">${g.id === "swingverse" ? `<p>سازندهٔ بازی: <a href="https://github.com/earthtojake/swingverse" target="_blank" rel="noopener noreferrer">earthtojake / Thompson Labs LLC</a> · <a href="/games/swingverse-credits.html">مجوزها و منابع</a></p>` : ""}
+    <div class="slide__body">
         <div class="chips">${g.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div>
     <h1>${words(g.title)}</h1><p>${g.shortDesc}</p>
     <div class="slide__cta"><button class="btn btn--primary" data-play="${g.id}">${I.play}شروع بازی</button><button class="btn btn--ghost" data-open="${g.id}">جزئیات</button></div></div></div>`).join("")

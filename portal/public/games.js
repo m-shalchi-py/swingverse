@@ -4,30 +4,6 @@
 // status ("live"|"soon"), featured, addedAt
 const games = [
   {
-    "id": "swingverse",
-    "title": "سوینگ‌ورس | Swingverse",
-    "shortDesc": "در آسمان شهری نقاشی‌شده تاب بخور و با زمان مسابقه بده.",
-    "longDesc": "میان برج‌های شهری در غروب تاب بخور، آزادانه شهر را بگرد یا مسیر مسابقه را در کوتاه‌ترین زمان طی کن. بازی اصلی ساختهٔ earthtojake و Thompson Labs LLC است.",
-    "genre": "ماجراجویی",
-    "tags": ["سه‌بعدی", "جهان‌باز", "تک‌نفره", "مسابقه با زمان"],
-    "players": "single",
-    "platforms": ["desktop", "mobile"],
-    "orientation": "landscape",
-    "cover": {"colors": ["#ef835f", "#d5a17a", "#28223f"], "image": "/covers/swingverse.jpg", "banner": "/covers/swingverse.jpg"},
-    "accent": "#ef835f",
-    "path": "/games/swingverse/index.html",
-    "controls": [
-      {"keys": ["W", "A", "S", "D"], "label": "حرکت"},
-      {"keys": ["E"], "label": "نگه‌داشتن طناب و تاب‌خوردن"},
-      {"keys": ["Space"], "label": "پرش"},
-      {"keys": ["Q"], "label": "شیرجه"},
-      {"keys": ["لمس"], "label": "کنترل‌های لمسی روی موبایل"}
-    ],
-    "status": "soon",
-    "featured": false,
-    "addedAt": "2026-12-15"
-  },
-  {
     "id": "hormuz-sentinel",
     "title": "نگهبان هرمز",
     "shortDesc": "کنترل تنگه هرمز دست توست! میتونی حفظش کنی؟",

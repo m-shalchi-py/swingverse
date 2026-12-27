@@ -631,9 +631,7 @@ setInterval(() => {
 }, 3000).unref();
 
 const origamiOnline = require("./origami-online/relay.cjs");
-const swingverseScene = require("./swingverse-scene.cjs");
 const server = http.createServer((req, res) => {
-  if (swingverseScene(req, res)) return;
   if (origamiOnline.matches(req.url)) return origamiOnline.request(req, res);
   return handleHttp(req, res);
 });

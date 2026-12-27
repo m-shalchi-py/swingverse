@@ -1,4 +1,4 @@
-name: Build the game portal
+name: Archive previous portal and build clean portal
 on:
   push:
     branches: ["arena/fa2a5cd2-swingverse"]
@@ -6,11 +6,13 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
+  archive:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 6c700eb6ff76d2bcff843f421426d677b9d9f7ab
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -82,7 +84,34 @@ jobs:
       - name: Upload ready-to-deploy portal
         uses: actions/upload-artifact@v4
         with:
-          name: barkhat-swingverse-portal
+          name: archive-portal-with-swingverse
           path: portal/
-          retention-days: 7
+          retention-days: 90
+          if-no-files-found: error
+
+  portal:
+    needs: archive
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Check portal and browser
+        run: |
+          node --check portal/server.js
+          node android/scripts/test-assets.cjs
+          node scripts/portal-smoke.mjs
+          if find portal/public -iname '*swingverse*' | grep .; then exit 1; fi
+          if grep -i -E 'swingverse|سوینگ.?ورس' portal/public/games.js portal/public/js/main.js; then exit 1; fi
+          echo "::notice::Clean portal smoke test passed"
+      - name: Upload clean ready-to-deploy portal
+        uses: actions/upload-artifact@v4
+        with:
+          name: barkhat-portal-without-swingverse
+          path: portal/
+          retention-days: 30
           if-no-files-found: error

@@ -3,7 +3,7 @@
 ARG BASE=node:22-alpine
 FROM ${BASE}
 WORKDIR /app
-COPY package.json server.js swingverse-scene.cjs ./
+COPY package.json server.js ./
 COPY public ./public
 COPY origami-online ./origami-online
 ENV NODE_ENV=production PORT=3000

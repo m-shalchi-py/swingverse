@@ -14,7 +14,7 @@ const sdk=fs.readFileSync(path.join(out,'sdk/relay-peer.js'),'utf8');
 assert.equal((sdk.match(/wss:\/\/barkhat\.ggff\.net\/relay\?id=/g)||[]).length,2);
 const js=fs.readFileSync(path.join(out,'js/main.js'),'utf8');
 assert(js.includes('برای کامپیوتر؛ در سایت باز کنید'));
-assert(js.includes('نسخهٔ آفلاین سوینگ‌ورس هنوز آماده نیست'));
+assert(!context.allGames.some(g=>g.id==='swingverse'));
 cp.execFileSync(process.execPath,['--check',path.join(out,'js/main.js')]);
 console.log('Android asset preparation checks passed');
 // Exercise the bundled RelayPeer adapter, including local message delivery and reconnect.

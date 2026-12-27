@@ -62,9 +62,6 @@ for (const id of ['air-defense','drone-warfare']) {
   if(amended===entry) throw Error('Platform metadata changed: '+id);
   gameData=gameData.slice(0,pos)+amended+gameData.slice(end);
 }
-// Swingverse requires encrypted POST delivery by its server. Do not substitute
-// its missing scene with a placeholder or distribute the third-party model raw.
-// A built distribution may be added only once local secure delivery is ready.
 fs.writeFileSync(gameFile,gameData);
 const js = path.join(out,'js/main.js');
 let main=fs.readFileSync(js,'utf8');
@@ -75,14 +72,13 @@ const replacement=`function launch(id) {
     if (confirm("این بازی مخصوص کامپیوتر است. سایت برخط بازی باز شود؟")) location.href = "https://barkhat.ggff.net/#/play/" + encodeURIComponent(id);
     return;
   }
-  if (id === "swingverse") { toast("نسخهٔ آفلاین سوینگ‌ورس هنوز آماده نیست."); return; }
   location.hash = "#/play/" + id;
 }`;
 if (!main.includes(old)) throw Error('Portal launch hook changed');
 main=main.replace(old,replacement);
 // Deep links and browser history must obey the same mobile-only policy.
 const routeOld='if (g && g.status === "live") showPlayer(g);';
-const routeNew='if (g && g.status === "live" && g.platforms.includes("mobile") && g.id !== "swingverse") showPlayer(g);';
+const routeNew='if (g && g.status === "live" && g.platforms.includes("mobile")) showPlayer(g);';
 if (!main.includes(routeOld)) throw Error('Portal route hook changed');
 main=main.replace(routeOld,routeNew);
 const meta = '<span class="card__meta">${pi(g)}${L[g.players]}</span>';
